@@ -1,0 +1,55 @@
+name: ClaimPulse CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint with Ruff
+        run: |
+          ruff check src/ tests/
+
+      - name: Generate synthetic data & train models
+        run: |
+          python -m src.generate_sample_data --records 5000 --output data/raw/claims_historical.csv
+          python -m src.train_models --data-path data/raw/claims_historical.csv --mlflow-tracking-uri ./mlruns
+
+      - name: Run unit and integration tests
+        run: |
+          pytest tests/ -v --durations=5
+
+  docker-build:
+    needs: quality-and-tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build production container image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: claimpulse:ci

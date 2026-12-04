@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClaimPulse — P&amp;C Claims Intelligence &amp; Underwriting Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #0B111E;
+      --bg-sidebar: #0E1525;
+      --bg-surface: #121B2E;
+      --bg-card: #162036;
+      --bg-input: #0F172A;
+      --bg-hover: #1D2942;
+      --border-default: #26334D;
+      --border-subtle: rgba(148, 163, 184, 0.12);
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-blue: #38BDF8;
+      --accent-indigo: #6366F1;
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.40);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.42);
+      --crimson: #EF4444;
+      --crimson-soft: rgba(239, 68, 68, 0.12);
+      --crimson-border: rgba(239, 68, 68, 0.42);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-color: #334155 #0F172A; scrollbar-width: thin; }
+    *::-webkit-scrollbar { width: 7px; height: 7px; }
+    *::-webkit-scrollbar-track { background: #0F172A; }
+    *::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* App Shell Sidebar */
+    .sidebar {
+      width: 248px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px 14px;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 4px 6px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #0284C7, #4F46E5);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-name { font-size: 15px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em; }
+    .logo-meta { font-size: 11px; color: var(--text-muted); }
+
+    .nav-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0 10px 8px;
+    }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+
+    .nav-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 9px 11px;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    .nav-item.active {
+      background: rgba(56, 189, 248, 0.10);
+      border-color: rgba(56, 189, 248, 0.30);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .nav-item.active .nav-dot { background: var(--accent-blue); }
+
+    .sidebar-queue {
+      margin-top: 22px;
+      padding: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+    }
+
+    .sidebar-stat {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      padding: 4px 0;
+      color: var(--text-secondary);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #1E293B;
+      border: 1px solid var(--border-default);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    /* Main Content Area */
+    .main-shell {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-bar {
+      height: 56px;
+      background: rgba(14, 21, 37, 0.90);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-default);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .breadcrumb { font-size: 12px; color: var(--text-secondary); }
+    .breadcrumb strong { color: var(--text-primary); font-weight: 600; }
+
+    .header-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+    .status-chip.healthy { color: var(--emerald); border-color: var(--emerald-border); background: var(--emerald-soft); }
+    .status-chip.degraded { color: var(--crimson); border-color: var(--crimson-border); background: var(--crimson-soft); }
+
+    .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    .content {
+      padding: 20px 24px 40px;
+      max-width: 1440px;
+      width: 100%;
+    }
+
+    .workspace { display: none; }
+    .workspace.active { display: block; }
+
+    /* Case Queue Strip */
+    .case-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .case-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 9px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .case-card:hover { border-color: var(--accent-blue); background: var(--bg-hover); }
+    .case-card.selected { border-color: var(--accent-blue); background: rgba(56, 189, 248, 0.08); }
+
+    .case-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .case-id { font-family: var(--font-mono); font-size: 11px; color: var(--accent-blue); font-weight: 600; }
+    .case-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .case-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* Cards & Layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 16px 18px;
+      min-width: 0;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+    .card-subtitle { font-size: 11.5px; color: var(--text-secondary); }
+
+    /* Buttons */
+    .btn {
+      background: var(--bg-hover);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent-blue); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: #0284C7;
+      border-color: #0EA5E9;
+      color: #fff;
+      padding: 8px 16px;
+    }
+    .btn-primary:hover { background: #0369A1; }
+
+    .btn-subtle { background: var(--bg-surface); font-weight: 500; font-size: 11.5px; padding: 5px 10px; }
+
+    /* Exposure Mini Strip */
+    .exposure-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .exp-label { font-size: 10.5px; color: var(--text-muted); }
+    .exp-val { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-top: 1px; }
+
+    /* Form Controls */
+    .fieldset-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin: 14px 0 8px;
+    }
+    .fieldset-title:first-of-type { margin-top: 0; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11px; color: var(--text-secondary); font-weight: 500; }
+
+    .field input, .field select {
+      background: var(--bg-input);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-family: var(--font-sans);
+      outline: none;
+    }
+    .field input[type="number"] { font-family: var(--font-mono); }
+    .field input:focus, .field select:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
+    }
+
+    /* Decision Summary Box */
+    .decision-card {
+      border-radius: 9px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .decision-card.AUTO_APPROVE { border-color: var(--emerald-border); background: var(--emerald-soft); }
+    .decision-card.STANDARD_REVIEW { border-color: var(--amber-border); background: var(--amber-soft); }
+    .decision-card.SIU_FRAUD_INVESTIGATION { border-color: var(--crimson-border); background: var(--crimson-soft); }
+
+    .decision-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .AUTO_APPROVE .decision-title { color: var(--emerald); }
+    .STANDARD_REVIEW .decision-title { color: var(--amber); }
+    .SIU_FRAUD_INVESTIGATION .decision-title { color: var(--crimson); }
+
+    .decision-action { font-size: 12px; color: var(--text-primary); margin-top: 2px; }
+
+    /* Gauge + Financial Grid */
+    .insight-top {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .gauge-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .fin-table {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .fin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+    .fin-row:last-child { border-bottom: none; }
+    .fin-row span:first-child { color: var(--text-secondary); }
+
+    /* Bidirectional Risk Driver Bars */
+    .driver-list { display: flex; flex-direction: column; gap: 7px; }
+    .driver-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 8px 11px;
+    }
+    .driver-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+    .driver-bar-bg {
+      height: 5px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+    .driver-bar-fill { height: 100%; border-radius: 4px; }
+    .driver-bar-fill.pos { background: var(--crimson); }
+    .driver-bar-fill.neg { background: var(--emerald); }
+
+    /* Action Checklist & Brief */
+    .brief-panel {
+      margin-top: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-default);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 7px;
+      padding: 12px 14px;
+    }
+
+    .checklist {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Grids & KPI Cards */
+    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0; }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .kpi-title { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+    .kpi-num { font-size: 20px; font-weight: 700; font-family: var(--font-mono); }
+    .kpi-note { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Badges & Tables */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge.AUTO_APPROVE, .badge.STABLE { color: var(--emerald); background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .badge.STANDARD_REVIEW, .badge.MARGINAL_SHIFT { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-border); }
+    .badge.SIU_FRAUD_INVESTIGATION, .badge.CRITICAL_DRIFT { color: var(--crimson); background: var(--crimson-soft); border-color: var(--crimson-border); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      background: var(--bg-input);
+      max-height: 410px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      text-align: left;
+      padding: 9px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-default);
+      z-index: 2;
+    }
+    td { padding: 8px 11px; border-bottom: 1px solid var(--border-subtle); }
+    tbody tr { cursor: pointer; transition: background 0.1s; }
+    tbody tr:hover td { background: rgba(56, 189, 248, 0.06); }
+
+    /* Dropzone & PSI */
+    .dropzone {
+      border: 1.5px dashed var(--border-default);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      background: var(--bg-input);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent-blue); background: rgba(56, 189, 248, 0.06); }
+
+    .psi-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+    }
+    .psi-track {
+      position: relative;
+      height: 7px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      margin: 6px 0 4px;
+      overflow: hidden;
+    }
+    .psi-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .psi-marker {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1.5px;
+      background: rgba(248, 250, 252, 0.45);
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--accent-blue); cursor: pointer; }
+    .chart-box { position: relative; height: 245px; width: 100%; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      background: #0F172A;
+      border: 1px solid var(--emerald-border);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 60;
+    }
+
+    @media (max-width: 1180px) {
+      .split-layout { grid-template-columns: 1fr; }
+      .case-strip { grid-template-columns: 1fr; }
+      .kpi-grid-4, .kpi-grid-5 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .form-grid, .exposure-strip { grid-template-columns: repeat(2, 1fr); }
+      .insight-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LEFT ENTERPRISE NAVIGATION RAIL -->
+  <aside class="sidebar">
+    <div>
+      <div class="logo-block">
+        <div class="logo-icon">CP</div>
+        <div>
+          <div class="logo-name">ClaimPulse</div>
+          <div class="logo-meta">Personal Auto • NAIC 19.2</div>
+        </div>
+      </div>
+
+      <div class="nav-label">Operations</div>
+      <div class="nav-list">
+        <button class="nav-item active" data-tab="ws-triage"><span class="nav-dot"></span>Live Triage Desk</button>
+        <button class="nav-item" data-tab="ws-simulator"><span class="nav-dot"></span>Reserve &amp; Policy Simulator</button>
+        <button class="nav-item" data-tab="ws-batch"><span class="nav-dot"></span>Portfolio Batch &amp; Drift</button>
+        <button class="nav-item" data-tab="ws-audit"><span class="nav-dot"></span>Audit Ledger &amp; Model Ops</button>
+      </div>
+
+      <div class="sidebar-queue">
+        <div class="nav-label" style="padding: 0 0 6px;">Session Snapshot</div>
+        <div class="sidebar-stat"><span>Claims Scored</span><strong id="side-scored" class="mono">0</strong></div>
+        <div class="sidebar-stat"><span>Median Latency</span><strong id="side-latency" class="mono">-- ms</strong></div>
+        <div class="sidebar-stat"><span>PSI Drift State</span><strong id="side-drift" class="mono" style="color: var(--emerald)">STABLE</strong></div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="avatar">SIU</div>
+      <div>
+        <div style="font-size: 12px; font-weight: 600;">Adjuster &amp; SIU Lead</div>
+        <div style="font-size: 11px; color: var(--text-muted);">US-East Adjudication Desk</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="main-shell">
+    <header class="header-bar">
+      <div class="breadcrumb">Claims Operations / <strong id="page-title">Live Triage Desk</strong></div>
+      <div class="header-meta">
+        <span id="api-status-pill" class="status-chip"><span class="pulse-dot"></span>Connecting...</span>
+        <span id="latency-pill" class="status-chip">Decision Time: -- ms</span>
+        <span class="status-chip">Credibility Engine: v1.0</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ================================================================= -->
+      <!-- WORKSPACE 1: LIVE TRIAGE DESK                                     -->
+      <!-- ================================================================= -->
+      <section id="ws-triage" class="workspace active">
+        <div class="case-strip">
+          <button id="case-btn-routine" class="case-card" onclick="applyPreset('routine')">
+            <div class="case-card-top">
+              <span class="case-id">FNOL-88412 • POL-1048291</span>
+              <span class="badge AUTO_APPROVE">Low Complexity</span>
+            </div>
+            <div class="case-title">Parked Vehicle Bumper Scrape</div>
+            <div class="case-sub">2020 Toyota Camry • Police report verified • 10 yr tenure</div>
+          </button>
+
+          <button id="case-btn-storm" class="case-card" onclick="applyPreset('storm')">
+            <div class="case-card-top">
+              <span class="case-id">FNOL-88419 • POL-4492038</span>
+              <span class="badge STANDARD_REVIEW">Severe Loss</span>
+            </div>
+            <div class="case-title">3-Vehicle Highway Rear/Front Impact</div>
+            <div class="case-sub">2022 Ford F-150 • 1 bodily injury • 2 witnesses on scene</div>
+          </button>
+
+          <button id="case-btn-fraud" class="case-card selected" onclick="applyPreset('fraud')">
+            <div class="case-card-top">
+              <span class="case-id">FNOL-88425 • POL-9948210</span>
+              <span class="badge SIU_FRAUD_INVESTIGATION">SIU Priority</span>
+            </div>
+            <div class="case-title">02:00 AM Unverified Total Loss</div>
+            <div class="case-sub">2014 BMW 3 Series • 29-day reporting lag • 2-mo policy</div>
+          </button>
+        </div>
+
+        <div class="split-layout">
+          <!-- Left: Intake Dossier -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">First Notice of Loss (FNOL) Intake Dossier</div>
+                <div class="card-subtitle">Modify policyholder, vehicle, or incident details and re-score live</div>
+              </div>
+              <button id="btn-score-claim" class="btn btn-primary" onclick="evaluateSingleClaim()">Run Risk Assessment</button>
+            </div>
+
+            <div class="exposure-strip">
+              <div><div class="exp-label">Est. Vehicle ACV</div><div id="exp-acv" class="exp-val">$--</div></div>
+              <div><div class="exp-label">Claim / ACV Ratio</div><div id="exp-acv-ratio" class="exp-val">--%</div></div>
+              <div><div class="exp-label">Prior Velocity</div><div id="exp-velocity" class="exp-val">-- /yr</div></div>
+              <div><div class="exp-label">Credibility α</div><div id="exp-cred" class="exp-val">--</div></div>
+            </div>
+
+            <div class="fieldset-title">Policyholder &amp; Coverage Terms</div>
+            <div class="form-grid">
+              <div class="field"><label>Policy Number</label><input id="f_policy_id" type="text" value="POL-9948210" oninput="updateDerivedPreview()" /></div>
+              <div class="field"><label>Insured Age</label><input id="f_customer_age" type="number" min="18" max="100" value="26" /></div>
+              <div class="field"><label>Tenure (Months)</label><input id="f_customer_tenure_months" type="number" min="0" max="480" value="2" oninput="updateDerivedPreview()" /></div>
+              <div class="field"><label>Annual Premium ($)</label><input id="f_annual_premium" type="number" min="100" max="25000" step="10" value="980" /></div>
+              <div class="field">
+                <label>Deductible ($)</label>
+                <select id="f_deductible">
+                  <option value="500" selected>$500</option>
+                  <option value="1000">$1,000</option>
+                  <option value="1500">$1,500</option>
+                  <option value="2000">$2,000</option>
+                  <option value="2500">$2,500</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Umbrella Limit ($)</label>
+                <select id="f_umbrella_limit">
+                  <option value="0">None ($0)</option>
+                  <option value="500000">$500,000</option>
+                  <option value="1000000" selected>$1,000,000</option>
+                  <option value="2000000">$2,000,000</option>
+                  <option value="3000000">$3,000,000</option>
+                  <option value="5000000">$5,000,000</option>
+                </select>
+              </div>
+              <div class="field"><label>Occupation Class</label><select id="f_insured_occupation"></select></div>
+              <div class="field"><label>Prior Claims (36 mo)</label><input id="f_past_claims_count" type="number" min="0" max="20" value="4" oninput="updateDerivedPreview()" /></div>
+              <div class="field"><label>Initial Demand ($)</label><input id="f_reported_claim_amount" type="number" min="0" step="100" value="48500" oninput="updateDerivedPreview()" /></div>
+            </div>
+
+            <div class="fieldset-title">Insured Vehicle</div>
+            <div class="form-grid">
+              <div class="field"><label>OEM Make</label><select id="f_auto_make" onchange="syncModels(); updateDerivedPreview();"></select></div>
+              <div class="field"><label>Model Line</label><select id="f_auto_model"></select></div>
+              <div class="field"><label>Model Year</label><input id="f_auto_year" type="number" min="1990" max="2026" value="2014" oninput="updateDerivedPreview()" /></div>
+            </div>
+
+            <div class="fieldset-title">Loss Circumstances &amp; Corroboration</div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Incident Category</label>
+                <select id="f_incident_type">
+                  <option>Multi-vehicle Collision</option>
+                  <option selected>Single-vehicle Collision</option>
+                  <option>Vehicle Theft</option>
+                  <option>Parked Car</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Point of Impact</label>
+                <select id="f_collision_type">
+                  <option selected>Front Collision</option>
+                  <option>Rear Collision</option>
+                  <option>Side Collision</option>
+                  <option>None</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Initial Scene Severity</label>
+                <select id="f_incident_severity">
+                  <option>Trivial Damage</option>
+                  <option>Minor Damage</option>
+                  <option>Major Damage</option>
+                  <option selected>Total Loss</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Authorities Dispatched</label>
+                <select id="f_authorities_contacted">
+                  <option>Police</option>
+                  <option>Fire</option>
+                  <option>Ambulance</option>
+                  <option selected>None</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Police Report Status</label>
+                <select id="f_police_report_available">
+                  <option value="YES">Verified (YES)</option>
+                  <option value="NO" selected>Not Filed (NO)</option>
+                  <option value="PENDING">Pending</option>
+                </select>
+              </div>
+              <div class="field"><label>Neutral Witnesses</label><input id="f_witnesses" type="number" min="0" max="10" value="0" /></div>
+              <div class="field"><label>Incident Hour (0-23)</label><input id="f_incident_hour_of_the_day" type="number" min="0" max="23" value="2" /></div>
+              <div class="field"><label>Vehicles Involved</label><input id="f_number_of_vehicles_involved" type="number" min="1" max="10" value="1" /></div>
+              <div class="field"><label>Bodily Injuries</label><input id="f_bodily_injuries" type="number" min="0" max="10" value="2" /></div>
+              <div class="field"><label>Reporting Lag (Days)</label><input id="f_days_to_report" type="number" min="0" max="365" value="29" /></div>
+              <div class="field"><label>Declared Cap. Gains ($)</label><input id="f_capital_gains" type="number" step="500" value="0" /></div>
+              <div class="field"><label>Declared Cap. Loss ($)</label><input id="f_capital_loss" type="number" step="500" value="-45000" /></div>
+            </div>
+          </div>
+
+          <!-- Right: Adjudication & Risk Intelligence -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Adjudication &amp; Underwriting Intelligence</div>
+                <div id="res-claim-id" class="card-subtitle mono">Reference: CLM-PENDING</div>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn btn-subtle" onclick="commitDecision()">Log Decision</button>
+              </div>
+            </div>
+
+            <div id="triage-banner" class="decision-card">
+              <div>
+                <div id="res-triage" class="decision-title">AWAITING ASSESSMENT</div>
+                <div id="res-action-sub" class="decision-action">Select a case file or click Run Risk Assessment</div>
+              </div>
+              <div style="text-align: right;">
+                <div id="res-sla" class="mono" style="font-size: 11px; color: var(--text-secondary);">--</div>
+                <div id="res-latency" class="mono" style="font-size: 11px; color: var(--accent-blue);">-- ms</div>
+              </div>
+            </div>
+
+            <div class="insight-top">
+              <div class="gauge-box">
+                <svg viewBox="0 0 140 84" width="138" height="82">
+                  <path d="M 16 72 A 54 54 0 0 1 124 72" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="11" stroke-linecap="round"/>
+                  <path id="gauge-arc" d="M 16 72 A 54 54 0 0 1 124 72" fill="none" stroke="#38BDF8" stroke-width="11" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="170" style="transition: stroke-dashoffset 0.45s ease, stroke 0.25s ease;"/>
+                  <text id="gauge-text" x="70" y="61" text-anchor="middle" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">--%</text>
+                  <text x="70" y="76" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="9.5">FRAUD PROPENSITY</text>
+                </svg>
+                <div id="res-tier" style="font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-top: 2px;">--</div>
+              </div>
+
+              <div class="fin-table">
+                <div class="fin-row"><span>Expected Indemnity Reserve</span><strong id="res-severity" class="mono">--</strong></div>
+                <div class="fin-row"><span>Policy Deductible Applied</span><strong id="res-deductible" class="mono">--</strong></div>
+                <div class="fin-row"><span>Current Annual Premium</span><strong id="res-base-prem" class="mono">--</strong></div>
+                <div class="fin-row"><span>Indicated Renewal Premium</span><strong id="res-renewal" class="mono" style="color: var(--accent-blue);">--</strong></div>
+                <div class="fin-row"><span>Renewal Rate Change</span><strong id="res-renewal-delta" class="mono">--</strong></div>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+              <span class="fieldset-title" style="margin: 0;">Primary Risk &amp; Mitigating Factors (SHAP φ)</span>
+              <span style="font-size: 11px; color: var(--text-muted); white-space: nowrap;">Red = Risk Escalator • Green = Mitigator</span>
+            </div>
+            <div id="shap-drivers-container" class="driver-list"></div>
+
+            <div class="brief-panel">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <strong style="font-size: 12px; color: var(--accent-blue);">Adjuster &amp; Compliance Brief</strong>
+                <button class="btn btn-subtle" onclick="copyBrief()">Copy Brief</button>
+              </div>
+              <div id="res-brief" style="font-size: 12px; color: #E2E8F0;">--</div>
+              <div id="action-checklist" class="checklist"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- WORKSPACE 2: RESERVE & POLICY THRESHOLD SIMULATOR                 -->
+      <!-- ================================================================= -->
+      <section id="ws-simulator" class="workspace">
+        <div class="split-layout" style="grid-template-columns: 0.85fr 1.15fr;">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Adjudication Rules &amp; Pricing Calibration</div>
+                <div class="card-subtitle">Stress-test operating thresholds across 500 validated claims</div>
+              </div>
+              <button class="btn btn-subtle" onclick="resetSimulationDefaults()">Reset Policy</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                  <span style="font-weight: 600;">SIU Escalation Threshold</span>
+                  <span id="val_fraud_cutoff" class="mono" style="color: var(--crimson); font-weight: 700;">0.65</span>
+                </div>
+                <input id="sim_fraud_cutoff" type="range" min="0.30" max="0.90" step="0.01" value="0.65" oninput="scheduleSimulation()" />
+                <div style="font-size: 11px; color: var(--text-muted);">Minimum fraud score triggering hard payment hold and SIU referral.</div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                  <span style="font-weight: 600;">Straight-Through Indemnity Cap</span>
+                  <span id="val_auto_cap" class="mono" style="color: var(--emerald); font-weight: 700;">$7,500</span>
+                </div>
+                <input id="sim_auto_cap" type="range" min="1000" max="20000" step="250" value="7500" oninput="scheduleSimulation()" />
+                <div style="font-size: 11px; color: var(--text-muted);">Maximum predicted claim reserve eligible for instant EFT payout.</div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                  <span style="font-weight: 600;">Auto-Approve Fraud Ceiling</span>
+                  <span id="val_auto_floor" class="mono" style="color: var(--accent-blue); font-weight: 700;">0.15</span>
+                </div>
+                <input id="sim_auto_floor" type="range" min="0.05" max="0.40" step="0.01" value="0.15" oninput="scheduleSimulation()" />
+                <div style="font-size: 11px; color: var(--text-muted);">Maximum fraud probability permitted for zero-touch approval.</div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                  <span style="font-weight: 600;">Expense &amp; Margin Load Factor</span>
+                  <span id="val_expense_load" class="mono" style="color: var(--amber); font-weight: 700;">1.25x</span>
+                </div>
+                <input id="sim_expense_load" type="range" min="1.10" max="1.60" step="0.01" value="1.25" oninput="scheduleSimulation()" />
+                <div style="font-size: 11px; color: var(--text-muted);">Underwriting expense ratio and target margin multiplier on pure risk.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Projected Operational &amp; Financial Impact</div>
+                <div class="card-subtitle">Out-of-sample portfolio simulation (250 claims/day enterprise intake)</div>
+              </div>
+            </div>
+
+            <div class="kpi-grid-4" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="kpi-card">
+                <div class="kpi-title">Straight-Through Auto-Approval</div>
+                <div id="sim-auto-rate" class="kpi-num" style="color: var(--emerald);">--%</div>
+                <div class="kpi-note">Claims settled under 2-hour SLA</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Projected Daily SIU Caseload</div>
+                <div id="sim-siu-vol" class="kpi-num" style="color: var(--crimson);">-- /day</div>
+                <div id="sim-siu-rate" class="kpi-note">Escalation share: --%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Annualized LAE Cost Savings</div>
+                <div id="sim-lae-savings" class="kpi-num" style="color: var(--accent-blue);">$--</div>
+                <div class="kpi-note">Based on $420 adjuster handling cost/claim</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Simulated Book Loss Ratio</div>
+                <div id="sim-loss-ratio" class="kpi-num" style="color: var(--amber);">--%</div>
+                <div id="sim-avg-renewal" class="kpi-note">Avg Renewal: $--</div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <canvas id="simChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- WORKSPACE 3: PORTFOLIO BATCH & DRIFT MONITOR                      -->
+      <!-- ================================================================= -->
+      <section id="ws-batch" class="workspace">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="runSyntheticBatch(false)">Score Daily Validation Batch (500 Claims)</button>
+            <button class="btn" onclick="runSyntheticBatch(true)" style="border-color: var(--amber-border); color: var(--amber);">Simulate Covariate Shift Batch (300 Claims)</button>
+            <button class="btn" onclick="resetDriftMonitor()">Reset Monitoring Window</button>
+          </div>
+          <button class="btn" onclick="downloadSampleCsv()">Download CSV Template</button>
+        </div>
+
+        <div class="split-layout" style="grid-template-columns: 1.25fr 0.75fr;">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Portfolio Intake Queue</div>
+                <div class="card-subtitle">Click any scored claim row to inspect its full adjuster brief</div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <select id="batch-filter" onchange="renderBatchTable()" style="background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: 6px; padding: 5px 8px; font-size: 11.5px;">
+                  <option value="ALL">All Routes</option>
+                  <option value="AUTO_APPROVE">AUTO_APPROVE</option>
+                  <option value="STANDARD_REVIEW">STANDARD_REVIEW</option>
+                  <option value="SIU_FRAUD_INVESTIGATION">SIU_FRAUD_INVESTIGATION</option>
+                </select>
+                <input id="batch-search" type="text" placeholder="Filter Policy / Claim ID..." oninput="renderBatchTable()" style="background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: 6px; padding: 5px 9px; font-size: 11.5px; width: 170px;" />
+              </div>
+            </div>
+
+            <div id="csv-dropzone" class="dropzone" onclick="document.getElementById('csv-file-input').click()">
+              <input id="csv-file-input" type="file" accept=".csv" style="display: none;" onchange="handleCsvFile(this.files[0])" />
+              <div style="font-weight: 600;">Drop a claims intake CSV file here, or click to upload</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Batch scoring updates triage routing, renewal pricing, and covariate stability telemetry</div>
+            </div>
+
+            <div class="kpi-grid-5">
+              <div class="kpi-card"><div class="kpi-title">Scored</div><div id="b-size" class="kpi-num" style="font-size: 16px;">0</div></div>
+              <div class="kpi-card"><div class="kpi-title">Auto-Approve</div><div id="b-auto" class="kpi-num" style="font-size: 16px; color: var(--emerald);">0</div></div>
+              <div class="kpi-card"><div class="kpi-title">Std Review</div><div id="b-std" class="kpi-num" style="font-size: 16px; color: var(--amber);">0</div></div>
+              <div class="kpi-card"><div class="kpi-title">SIU Hold</div><div id="b-siu" class="kpi-num" style="font-size: 16px; color: var(--crimson);">0</div></div>
+              <div class="kpi-card"><div class="kpi-title">Total Reserve</div><div id="b-sev" class="kpi-num" style="font-size: 16px; color: var(--accent-blue);">$0</div></div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Claim Ref</th>
+                    <th>Policy No.</th>
+                    <th>Triage Route</th>
+                    <th>Fraud Risk</th>
+                    <th>Est. Reserve</th>
+                    <th>Renewal</th>
+                    <th>Risk Tier</th>
+                  </tr>
+                </thead>
+                <tbody id="batch-table-body">
+                  <tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">Run a validation batch or upload a CSV to populate the portfolio queue.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="batch-inspector" class="brief-panel" style="display: none;">
+              <strong id="inspector-title" style="font-size: 12px; color: var(--accent-blue);">Selected Claim Brief</strong>
+              <div id="inspector-body" style="margin-top: 4px; font-size: 12px; color: #E2E8F0;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Population Stability Index (PSI)</div>
+                <div class="card-subtitle">Live intake vs. training baseline</div>
+              </div>
+              <span id="drift-overall-badge" class="badge STABLE">STABLE</span>
+            </div>
+
+            <div id="drift-recommendation" class="brief-panel" style="margin-top: 0; margin-bottom: 12px; font-size: 11.5px;">
+              Monitoring live intake distributions against baseline statistics...
+            </div>
+            <div id="psi-bars-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- WORKSPACE 4: AUDIT LEDGER & MODEL OPS                             -->
+      <!-- ================================================================= -->
+      <section id="ws-audit" class="workspace">
+        <div class="kpi-grid-4">
+          <div class="kpi-card"><div class="kpi-title">Engine Uptime</div><div id="tel-uptime" class="kpi-num">-- s</div><div id="tel-threads" class="kpi-note">Worker Threads: --</div></div>
+          <div class="kpi-card"><div class="kpi-title">Process Memory</div><div id="tel-memory" class="kpi-num">-- MB</div><div class="kpi-note">XGBoost + LightGBM + SHAP</div></div>
+          <div class="kpi-card"><div class="kpi-title">Latency (p50 / p99)</div><div id="tel-latency" class="kpi-num">-- ms</div><div id="tel-p99" class="kpi-note">p99: -- ms</div></div>
+          <div class="kpi-card"><div class="kpi-title">Adjudicated Volume</div><div id="tel-count" class="kpi-num">0</div><div id="tel-hashes" class="kpi-note">Artifact SHA: --</div></div>
+        </div>
+
+        <div class="split-layout" style="grid-template-columns: 1fr 1fr; margin-bottom: 16px;">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Fraud Classifier Validation Benchmarks</div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Candidate Architecture</th><th>PR-AUC</th><th>ROC-AUC</th><th>F1</th><th>Recall @ 5% FPR</th></tr></thead>
+                <tbody id="fraud-bench-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Severity Regressor Validation Benchmarks</div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Candidate Architecture</th><th>RMSE ($)</th><th>MAE ($)</th><th>R²</th></tr></thead>
+                <tbody id="sev-bench-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Immutable Compliance &amp; Decision Audit Ledger</div>
+              <div class="card-subtitle">Chronological record of scored claims, model versions, and primary attribution</div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-subtle" onclick="refreshTelemetry()">Refresh</button>
+              <button class="btn btn-subtle" onclick="exportAuditJson()">Export JSON</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Claim Ref</th>
+                  <th>Policy No.</th>
+                  <th>Route</th>
+                  <th>Fraud Risk</th>
+                  <th>Reserve ($)</th>
+                  <th>Renewal ($)</th>
+                  <th>Time (ms)</th>
+                  <th>Primary Attribution</th>
+                </tr>
+              </thead>
+              <tbody id="audit-log-body">
+                <tr><td colspan="9" style="text-align: center; color: var(--text-muted); padding: 20px;">No claims adjudicated in this session yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const AUTO_MODELS_BY_MAKE = {
+      "Toyota": ["Camry", "RAV4", "Corolla"],
+      "Honda": ["Accord", "CR-V", "Civic"],
+      "Ford": ["F-150", "Escape", "Mustang"],
+      "Chevrolet": ["Silverado", "Equinox", "Malibu"],
+      "BMW": ["3 Series", "X5", "5 Series"],
+      "Mercedes-Benz": ["C-Class", "GLE", "E-Class"],
+      "Audi": ["A4", "Q5", "A6"],
+      "Nissan": ["Altima", "Rogue", "Sentra"],
+      "Hyundai": ["Elantra", "Tucson", "Sonata"],
+      "Kia": ["Forte", "Sportage", "Sorento"],
+      "Subaru": ["Outback", "Forester", "Crosstrek"],
+      "Volkswagen": ["Jetta", "Tiguan", "Passat"],
+      "Jeep": ["Grand Cherokee", "Wrangler", "Cherokee"],
+      "Lexus": ["RX 350", "ES 350", "NX 300"],
+      "Tesla": ["Model 3", "Model Y", "Model S"]
+    };
+
+    const MAKE_BASE_VALUES = {
+      "Toyota": 31000, "Honda": 30500, "Ford": 36000, "Chevrolet": 35000,
+      "BMW": 54000, "Mercedes-Benz": 58000, "Audi": 51000, "Nissan": 28500,
+      "Hyundai": 27500, "Kia": 27000, "Subaru": 32500, "Volkswagen": 31500,
+      "Jeep": 38500, "Lexus": 49500, "Tesla": 56000
+    };
+
+    const OCCUPATIONS = [
+      "craft-repair", "exec-managerial", "prof-specialty", "sales",
+      "tech-support", "machine-op-inspct", "adm-clerical", "transport-moving",
+      "handlers-cleaners", "protective-serv", "other-service", "farming-fishing"
+    ];
+
+    const PRESETS = {
+      routine: {
+        policy_id: "POL-1048291", customer_age: 48, customer_tenure_months: 120,
+        annual_premium: 1120, deductible: 1000, umbrella_limit: 0,
+        auto_make: "Toyota", auto_model: "Camry", auto_year: 2020,
+        incident_type: "Parked Car", collision_type: "Rear Collision",
+        incident_severity: "Trivial Damage", authorities_contacted: "Police",
+        incident_hour_of_the_day: 14, number_of_vehicles_involved: 1,
+        witnesses: 2, police_report_available: "YES", bodily_injuries: 0,
+        capital_gains: 14000, capital_loss: 0, past_claims_count: 0,
+        days_to_report: 1, insured_occupation: "exec-managerial", reported_claim_amount: 1350
+      },
+      storm: {
+        policy_id: "POL-4492038", customer_age: 39, customer_tenure_months: 54,
+        annual_premium: 1890, deductible: 1000, umbrella_limit: 1000000,
+        auto_make: "Ford", auto_model: "F-150", auto_year: 2022,
+        incident_type: "Multi-vehicle Collision", collision_type: "Front Collision",
+        incident_severity: "Major Damage", authorities_contacted: "Police",
+        incident_hour_of_the_day: 17, number_of_vehicles_involved: 3,
+        witnesses: 2, police_report_available: "YES", bodily_injuries: 1,
+        capital_gains: 0, capital_loss: 0, past_claims_count: 1,
+        days_to_report: 2, insured_occupation: "prof-specialty", reported_claim_amount: 24500
+      },
+      fraud: {
+        policy_id: "POL-9948210", customer_age: 26, customer_tenure_months: 2,
+        annual_premium: 980, deductible: 500, umbrella_limit: 1000000,
+        auto_make: "BMW", auto_model: "3 Series", auto_year: 2014,
+        incident_type: "Single-vehicle Collision", collision_type: "Front Collision",
+        incident_severity: "Total Loss", authorities_contacted: "None",
+        incident_hour_of_the_day: 2, number_of_vehicles_involved: 1,
+        witnesses: 0, police_report_available: "NO", bodily_injuries: 2,
+        capital_gains: 0, capital_loss: -45000, past_claims_count: 4,
+        days_to_report: 29, insured_occupation: "sales", reported_claim_amount: 48500
+      }
+    };
+
+    const TAB_TITLES = {
+      "ws-triage": "Live Triage Desk",
+      "ws-simulator": "Reserve & Policy Simulator",
+      "ws-batch": "Portfolio Batch & Drift",
+      "ws-audit": "Audit Ledger & Model Ops"
+    };
+
+    let simChartInstance = null;
+    let simDebounceTimer = null;
+    let currentBatchRecords = [];
+    let latestAuditLogs = [];
+    let lastClaimResult = null;
+    let lastClaimAudited = false;
+
+    // Navigation
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".workspace").forEach(w => w.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.getElementById(target).classList.add("active");
+        document.getElementById("page-title").textContent = TAB_TITLES[target] || "";
+        if (target === "ws-simulator") runSimulation();
+        if (target === "ws-batch") refreshDriftStatus();
+        if (target === "ws-audit") refreshTelemetry();
+      });
+    });
+
+    function initCatalogDropdowns() {
+      const makeSel = document.getElementById("f_auto_make");
+      Object.keys(AUTO_MODELS_BY_MAKE).forEach(make => {
+        const opt = document.createElement("option");
+        opt.value = make;
+        opt.textContent = make;
+        if (make === "BMW") opt.selected = true;
+        makeSel.appendChild(opt);
+      });
+      syncModels("3 Series");
+
+      const occSel = document.getElementById("f_insured_occupation");
+      OCCUPATIONS.forEach(occ => {
+        const opt = document.createElement("option");
+        opt.value = occ;
+        opt.textContent = occ;
+        occSel.appendChild(opt);
+      });
+    }
+
+    function syncModels(preferredModel) {
+      const make = document.getElementById("f_auto_make").value;
+      const modelSel = document.getElementById("f_auto_model");
+      modelSel.innerHTML = "";
+      (AUTO_MODELS_BY_MAKE[make] || ["Standard"]).forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        if (preferredModel && m === preferredModel) opt.selected = true;
+        modelSel.appendChild(opt);
+      });
+    }
+
+    function updateDerivedPreview() {
+      const make = document.getElementById("f_auto_make").value;
+      const year = Number(document.getElementById("f_auto_year").value) || 2018;
+      const base = MAKE_BASE_VALUES[make] || 32000;
+      const age = Math.max(0, 2025 - year);
+      const acv = Math.max(3500, base * Math.pow(0.90, Math.min(age, 18)));
+      const demandRaw = document.getElementById("f_reported_claim_amount").value.trim();
+      const demand = demandRaw === "" ? null : Number(demandRaw);
+      const tenure = Number(document.getElementById("f_customer_tenure_months").value) || 0;
+      const pastClaims = Number(document.getElementById("f_past_claims_count").value) || 0;
+
+      const velocity = pastClaims / (tenure / 12 + 1);
+      const alpha = Math.min(0.95, Math.max(0.15, tenure / (tenure + 24)));
+
+      document.getElementById("exp-acv").textContent = `$${Math.round(acv).toLocaleString()}`;
+      const ratioEl = document.getElementById("exp-acv-ratio");
+      if (demand === null || Number.isNaN(demand)) {
+        ratioEl.textContent = "Auto-Proxy";
+        ratioEl.style.color = "var(--text-secondary)";
+      } else {
+        const ratio = acv > 0 ? (demand / acv) * 100 : 0;
+        ratioEl.textContent = `${ratio.toFixed(0)}%`;
+        ratioEl.style.color = ratio > 100 ? "var(--crimson)" : ratio > 70 ? "var(--amber)" : "var(--text-primary)";
+      }
+      document.getElementById("exp-velocity").textContent = `${velocity.toFixed(2)} /yr`;
+      document.getElementById("exp-cred").textContent = alpha.toFixed(2);
+    }
+
+    function applyPreset(key, recordAudit = false) {
+      document.querySelectorAll(".case-card").forEach(c => c.classList.remove("selected"));
+      const activeCard = document.getElementById(`case-btn-${key}`);
+      if (activeCard) activeCard.classList.add("selected");
+
+      const p = PRESETS[key];
+      if (!p) return;
+      document.getElementById("f_auto_make").value = p.auto_make;
+      syncModels(p.auto_model);
+      Object.entries(p).forEach(([k, v]) => {
+        const el = document.getElementById(`f_${k}`);
+        if (el) el.value = v;
+      });
+      updateDerivedPreview();
+      evaluateSingleClaim(recordAudit);
+    }
+
+    function readClaimPayload() {
+      const repRaw = document.getElementById("f_reported_claim_amount").value;
+      return {
+        policy_id: document.getElementById("f_policy_id").value.trim() || "POL-0000001",
+        customer_age: Number(document.getElementById("f_customer_age").value),
+        customer_tenure_months: Number(document.getElementById("f_customer_tenure_months").value),
+        annual_premium: Number(document.getElementById("f_annual_premium").value),
+        deductible: Number(document.getElementById("f_deductible").value),
+        umbrella_limit: Number(document.getElementById("f_umbrella_limit").value),
+        auto_make: document.getElementById("f_auto_make").value,
+        auto_model: document.getElementById("f_auto_model").value,
+        auto_year: Number(document.getElementById("f_auto_year").value),
+        incident_type: document.getElementById("f_incident_type").value,
+        collision_type: document.getElementById("f_collision_type").value,
+        incident_severity: document.getElementById("f_incident_severity").value,
+        authorities_contacted: document.getElementById("f_authorities_contacted").value,
+        incident_hour_of_the_day: Number(document.getElementById("f_incident_hour_of_the_day").value),
+        number_of_vehicles_involved: Number(document.getElementById("f_number_of_vehicles_involved").value),
+        witnesses: Number(document.getElementById("f_witnesses").value),
+        police_report_available: document.getElementById("f_police_report_available").value,
+        bodily_injuries: Number(document.getElementById("f_bodily_injuries").value),
+        capital_gains: Number(document.getElementById("f_capital_gains").value),
+        capital_loss: Number(document.getElementById("f_capital_loss").value),
+        past_claims_count: Number(document.getElementById("f_past_claims_count").value),
+        days_to_report: Number(document.getElementById("f_days_to_report").value),
+        insured_occupation: document.getElementById("f_insured_occupation").value,
+        reported_claim_amount: repRaw === "" ? null : Number(repRaw)
+      };
+    }
+
+    async function evaluateSingleClaim(recordAudit = true) {
+      const btn = document.getElementById("btn-score-claim");
+      btn.disabled = true;
+      btn.textContent = "Assessing...";
+      try {
+        const payload = readClaimPayload();
+        const res = await fetch(`/score-claim?audit=${recordAudit}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || "Inference error");
+        }
+        const data = await res.json();
+        lastClaimResult = data;
+        lastClaimAudited = recordAudit;
+        renderSingleResult(data, payload, recordAudit);
+        refreshSidebarSnapshot();
+      } catch (e) {
+        showToast("Assessment failed: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Risk Assessment";
+      }
+    }
+
+    function renderSingleResult(d, payload, isAudited = true) {
+      document.getElementById("res-claim-id").textContent = isAudited
+        ? `Committed: ${d.claim_id} • ${d.policy_id}`
+        : `Preview: ${d.policy_id} (Not yet logged to audit)`;
+      const banner = document.getElementById("triage-banner");
+      banner.className = `decision-card ${d.triage_decision}`;
+      document.getElementById("res-triage").textContent = d.triage_decision;
+
+      const actionText = {
+        AUTO_APPROVE: "Eligible for Straight-Through EFT Settlement",
+        STANDARD_REVIEW: "Route to Desk Adjuster for Inspection & Invoice Audit",
+        SIU_FRAUD_INVESTIGATION: "Hard Stop Payment • Assign Forensic SIU Investigator"
+      };
+      const slaMap = {
+        AUTO_APPROVE: "SLA: < 2 Hours",
+        STANDARD_REVIEW: "SLA: 2-3 Business Days",
+        SIU_FRAUD_INVESTIGATION: "SLA: Immediate Hold"
+      };
+      document.getElementById("res-action-sub").textContent = actionText[d.triage_decision] || "";
+      document.getElementById("res-sla").textContent = slaMap[d.triage_decision] || "";
+      document.getElementById("res-latency").textContent = `${d.latency_ms.toFixed(1)} ms`;
+      document.getElementById("latency-pill").textContent = `Decision Time: ${d.latency_ms.toFixed(1)} ms`;
+
+      // SVG Arc Gauge (total length ~ 170)
+      const pct = d.fraud_probability * 100;
+      const arc = document.getElementById("gauge-arc");
+      const color = d.fraud_probability >= 0.65 ? "#EF4444" : d.fraud_probability >= 0.15 ? "#F59E0B" : "#10B981";
+      arc.style.stroke = color;
+      arc.style.strokeDashoffset = (170 - (170 * Math.min(1, Math.max(0.02, d.fraud_probability)))).toFixed(1);
+      document.getElementById("gauge-text").textContent = `${pct.toFixed(1)}%`;
+      document.getElementById("res-tier").textContent = d.fraud_risk_tier;
+
+      // Financials
+      document.getElementById("res-severity").textContent = `$${d.predicted_severity_usd.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+      document.getElementById("res-deductible").textContent = `$${payload.deductible.toLocaleString()}`;
+      document.getElementById("res-base-prem").textContent = `$${payload.annual_premium.toLocaleString()}/yr`;
+      document.getElementById("res-renewal").textContent = `$${d.indicated_renewal_premium_usd.toLocaleString("en-US", { maximumFractionDigits: 0 })}/yr`;
+      const sign = d.renewal_adjustment_pct >= 0 ? "+" : "";
+      const deltaEl = document.getElementById("res-renewal-delta");
+      deltaEl.textContent = `${sign}${d.renewal_adjustment_pct.toFixed(1)}%`;
+      deltaEl.style.color = d.renewal_adjustment_pct > 15 ? "var(--crimson)" : d.renewal_adjustment_pct < 0 ? "var(--emerald)" : "var(--text-primary)";
+
+      // Drivers
+      const drivers = [
+        ...d.top_positive_risk_factors.map(x => ({ ...x, dir: "pos" })),
+        ...d.top_negative_risk_factors.map(x => ({ ...x, dir: "neg" }))
+      ];
+      const maxAbs = Math.max(0.05, ...drivers.map(x => Math.abs(x.attribution)));
+      document.getElementById("shap-drivers-container").innerHTML = drivers.map(drv => {
+        const w = Math.min(100, (Math.abs(drv.attribution) / maxAbs) * 100);
+        const s = drv.attribution >= 0 ? "+" : "";
+        return `
+          <div class="driver-item">
+            <div class="driver-head">
+              <span>${escapeHtml(drv.description)}</span>
+              <span class="mono" style="font-weight: 700; color: ${drv.dir === "pos" ? "var(--crimson)" : "var(--emerald)"}; white-space: nowrap;">${s}${drv.attribution.toFixed(3)}</span>
+            </div>
+            <div class="driver-bar-bg"><div class="driver-bar-fill ${drv.dir}" style="width: ${w}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("res-brief").textContent = d.adjuster_natural_language_brief;
+
+      // Action Checklist tailored to triage route
+      const checks = {
+        AUTO_APPROVE: [
+          "✓ Policy active & deductible verified against intake demand",
+          "✓ Corroboration & severity thresholds cleared for straight-through EFT",
+          "✓ Renewal rating brief queued for policy renewal notice"
+        ],
+        STANDARD_REVIEW: [
+          "• Assign licensed desk adjuster for estimate & repair shop audit",
+          "• Confirm bodily injury medical documentation if applicable",
+          "• Validate police report disposition prior to final settlement"
+        ],
+        SIU_FRAUD_INVESTIGATION: [
+          "⚠ Place immediate indemnity hold on claim payout",
+          "⚠ Request Examination Under Oath (EUO) & scene telematics/cell records",
+          "⚠ Cross-reference vehicle valuation, repair shop, and prior claim network"
+        ]
+      };
+      document.getElementById("action-checklist").innerHTML = (checks[d.triage_decision] || [])
+        .map(c => `<div class="check-item">${escapeHtml(c)}</div>`)
+        .join("");
+    }
+
+    async function commitDecision() {
+      if (!lastClaimResult) return;
+      if (!lastClaimAudited) {
+        await evaluateSingleClaim(true);
+      }
+      if (lastClaimResult) {
+        showToast(`Decision logged to audit ledger: ${lastClaimResult.claim_id} → ${lastClaimResult.triage_decision}`);
+      }
+    }
+
+    function copyBrief() {
+      navigator.clipboard?.writeText(document.getElementById("res-brief").textContent);
+      showToast("Adjuster & adverse action brief copied to clipboard.");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = "none"; }, 2800);
+    }
+
+    // Workspace 2: Simulator
+    function scheduleSimulation() {
+      document.getElementById("val_fraud_cutoff").textContent = Number(document.getElementById("sim_fraud_cutoff").value).toFixed(2);
+      document.getElementById("val_auto_cap").textContent = `$${Number(document.getElementById("sim_auto_cap").value).toLocaleString()}`;
+      document.getElementById("val_auto_floor").textContent = Number(document.getElementById("sim_auto_floor").value).toFixed(2);
+      document.getElementById("val_expense_load").textContent = `${Number(document.getElementById("sim_expense_load").value).toFixed(2)}x`;
+      clearTimeout(simDebounceTimer);
+      simDebounceTimer = setTimeout(runSimulation, 90);
+    }
+
+    function resetSimulationDefaults() {
+      document.getElementById("sim_fraud_cutoff").value = 0.65;
+      document.getElementById("sim_auto_cap").value = 7500;
+      document.getElementById("sim_auto_floor").value = 0.15;
+      document.getElementById("sim_expense_load").value = 1.25;
+      scheduleSimulation();
+    }
+
+    async function runSimulation() {
+      try {
+        const payload = {
+          fraud_cutoff: Number(document.getElementById("sim_fraud_cutoff").value),
+          auto_approve_cap: Number(document.getElementById("sim_auto_cap").value),
+          auto_approve_fraud_floor: Number(document.getElementById("sim_auto_floor").value),
+          expense_profit_load: Number(document.getElementById("sim_expense_load").value)
+        };
+        const res = await fetch("/simulate-policy", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("Simulation request failed");
+        const d = await res.json();
+        document.getElementById("sim-auto-rate").textContent = `${d.auto_approval_rate_pct.toFixed(1)}%`;
+        document.getElementById("sim-siu-vol").textContent = `${d.projected_daily_siu_volume} /day`;
+        document.getElementById("sim-siu-rate").textContent = `Escalation share: ${d.siu_escalation_rate_pct.toFixed(1)}%`;
+        document.getElementById("sim-lae-savings").textContent = `$${Math.round(d.estimated_annual_lae_savings_usd).toLocaleString()}`;
+        document.getElementById("sim-loss-ratio").textContent = `${d.simulated_loss_ratio_pct.toFixed(1)}%`;
+        document.getElementById("sim-avg-renewal").textContent = `Avg Renewal: $${d.avg_indicated_renewal_usd.toLocaleString()}`;
+        renderSimChart(d);
+      } catch (e) {
+        showToast("Simulation error: " + e.message);
+      }
+    }
+
+    function renderSimChart(d) {
+      const canvas = document.getElementById("simChart");
+      const ctx = canvas.getContext("2d");
+      const dataVals = [d.auto_approval_rate_pct, d.standard_review_rate_pct, d.siu_escalation_rate_pct];
+      if (typeof Chart === "undefined") {
+        // Lightweight Canvas fallback if CDN is blocked/offline
+        const w = canvas.width = canvas.parentElement.clientWidth || 500;
+        const h = canvas.height = 240;
+        ctx.clearRect(0, 0, w, h);
+        const colors = ["#10B981", "#F59E0B", "#EF4444"];
+        const labels = ["Auto-Approve", "Std Review", "SIU Hold"];
+        dataVals.forEach((v, i) => {
+          const bw = 72;
+          const x = 60 + i * ((w - 120) / 3);
+          const bh = (v / 100) * (h - 55);
+          ctx.fillStyle = colors[i];
+          ctx.fillRect(x, h - 30 - bh, bw, bh);
+          ctx.fillStyle = "#F1F5F9";
+          ctx.font = "12px Inter, sans-serif";
+          ctx.fillText(`${labels[i]} (${v.toFixed(1)}%)`, x - 6, h - 10);
+        });
+        return;
+      }
+      if (simChartInstance) {
+        simChartInstance.data.datasets[0].data = dataVals;
+        simChartInstance.update();
+        return;
+      }
+      simChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["Auto-Approve (%)", "Standard Review (%)", "SIU Investigation (%)"],
+          datasets: [{
+            label: "Portfolio Allocation (%)",
+            data: dataVals,
+            backgroundColor: ["rgba(16,185,129,0.65)", "rgba(245,158,11,0.65)", "rgba(239,68,68,0.65)"],
+            borderColor: ["#10B981", "#F59E0B", "#EF4444"],
+            borderWidth: 1.5,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, max: 100, grid: { color: "rgba(148,163,184,0.10)" }, ticks: { color: "#94A3B8" } },
+            x: { grid: { display: false }, ticks: { color: "#F1F5F9", font: { family: "Inter", size: 11.5 } } }
+          }
+        }
+      });
+    }
+
+    // Workspace 3: Batch & Drift
+    async function runSyntheticBatch(drift) {
+      try {
+        const count = drift ? 300 : 500;
+        showToast(drift ? "Generating & scoring 300 shifted claims..." : "Generating & scoring 500 validation claims...");
+        const resSample = await fetch(`/sample-batch?count=${count}&drift=${drift}`);
+        if (!resSample.ok) throw new Error("Failed to generate sample batch");
+        const claims = await resSample.json();
+        await scoreBatchClaims(claims);
+        showToast(drift ? "Covariate shift stress batch scored (300 claims)." : "Validation batch scored (500 claims).");
+      } catch (e) {
+        showToast("Batch failed: " + e.message);
+      }
+    }
+
+    async function scoreBatchClaims(claims) {
+      try {
+        const res = await fetch("/score-batch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(claims)
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          showToast("Batch error: " + (err.detail || res.statusText));
+          return;
+        }
+        const d = await res.json();
+        currentBatchRecords = d.records;
+        document.getElementById("batch-inspector").style.display = "none";
+        document.getElementById("b-size").textContent = d.batch_size;
+        document.getElementById("b-auto").textContent = d.triage_summary.AUTO_APPROVE || 0;
+        document.getElementById("b-std").textContent = d.triage_summary.STANDARD_REVIEW || 0;
+        document.getElementById("b-siu").textContent = d.triage_summary.SIU_FRAUD_INVESTIGATION || 0;
+        document.getElementById("b-sev").textContent = `$${Math.round(d.total_predicted_severity_usd).toLocaleString()}`;
+        renderBatchTable();
+        await refreshDriftStatus();
+        await refreshSidebarSnapshot();
+      } catch (e) {
+        showToast("Batch scoring request failed: " + e.message);
+      }
+    }
+
+    function renderBatchTable() {
+      const filter = document.getElementById("batch-filter").value;
+      const q = document.getElementById("batch-search").value.trim().toLowerCase();
+      const filtered = currentBatchRecords.filter(r => {
+        if (filter !== "ALL" && r.triage_decision !== filter) return false;
+        if (q && !r.policy_id.toLowerCase().includes(q) && !r.claim_id.toLowerCase().includes(q)) return false;
+        return true;
+      }).slice(0, 200);
+
+      const tbody = document.getElementById("batch-table-body");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 20px;">No claims match current filter.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map((r, idx) => `
+        <tr onclick="inspectBatchRow(${idx}, '${escapeHtml(r.claim_id)}')">
+          <td class="mono">${escapeHtml(r.claim_id)}</td>
+          <td class="mono">${escapeHtml(r.policy_id)}</td>
+          <td><span class="badge ${r.triage_decision}">${r.triage_decision}</span></td>
+          <td class="mono">${(r.fraud_probability * 100).toFixed(1)}%</td>
+          <td class="mono">$${r.predicted_severity_usd.toLocaleString("en-US", { maximumFractionDigits: 0 })}</td>
+          <td class="mono">$${r.indicated_renewal_premium_usd.toLocaleString("en-US", { maximumFractionDigits: 0 })}</td>
+          <td>${escapeHtml(r.fraud_risk_tier)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function inspectBatchRow(_idx, claimId) {
+      const rec = currentBatchRecords.find(r => r.claim_id === claimId);
+      if (!rec) return;
+      document.getElementById("batch-inspector").style.display = "block";
+      document.getElementById("inspector-title").textContent = `${rec.claim_id} • ${rec.policy_id} (${rec.triage_decision})`;
+      document.getElementById("inspector-body").textContent = rec.adjuster_natural_language_brief;
+    }
+
+    async function refreshDriftStatus() {
+      const res = await fetch("/drift-status");
+      const d = await res.json();
+      const badge = document.getElementById("drift-overall-badge");
+      badge.className = `badge ${d.overall_status}`;
+      badge.textContent = `${d.overall_status} (MAX ${d.max_psi.toFixed(3)})`;
+      document.getElementById("drift-recommendation").textContent =
+        `${d.recommendation} (Live observations: ${d.observation_count})`;
+
+      const sideDrift = document.getElementById("side-drift");
+      sideDrift.textContent = d.overall_status;
+      sideDrift.style.color = d.overall_status === "CRITICAL_DRIFT" ? "var(--crimson)" : d.overall_status === "MARGINAL_SHIFT" ? "var(--amber)" : "var(--emerald)";
+
+      document.getElementById("psi-bars-container").innerHTML = Object.entries(d.features).map(([feat, info]) => {
+        const w = Math.min(100, (info.psi / 0.50) * 100);
+        const color = info.psi >= 0.25 ? "var(--crimson)" : info.psi >= 0.10 ? "var(--amber)" : "var(--emerald)";
+        return `
+          <div class="psi-item">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <span class="mono" style="font-size: 11px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(feat)}">${escapeHtml(feat)}</span>
+              <span class="badge ${info.status}">PSI ${info.psi.toFixed(3)} • Z ${info.z_score >= 0 ? "+" : ""}${info.z_score}</span>
+            </div>
+            <div class="psi-track">
+              <div class="psi-fill" style="width: ${Math.max(2, w)}%; background: ${color};"></div>
+              <div class="psi-marker" style="left: 20%;" title="Warning 0.10"></div>
+              <div class="psi-marker" style="left: 50%;" title="Critical 0.25"></div>
+            </div>
+            <div class="mono" style="font-size: 10.5px; color: var(--text-muted);">
+              Baseline μ: ${info.baseline_mean} | Live μ: ${info.live_mean} (n=${info.sample_size})
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function resetDriftMonitor() {
+      await fetch("/drift-reset", { method: "POST" });
+      await refreshDriftStatus();
+      showToast("Live PSI drift observation window reset.");
+    }
+
+    // CSV Dropzone
+    const dz = document.getElementById("csv-dropzone");
+    dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", e => {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      if (e.dataTransfer.files.length) handleCsvFile(e.dataTransfer.files[0]);
+    });
+
+    function parseCsvLine(line) {
+      const result = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          result.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    function handleCsvFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async evt => {
+        const lines = evt.target.result.trim().split(/\r?\n/);
+        if (lines.length < 2) return showToast("CSV must include a header and at least one row.");
+        const headers = parseCsvLine(lines[0]);
+        const numCols = new Set([
+          "customer_age", "customer_tenure_months", "annual_premium", "deductible",
+          "umbrella_limit", "auto_year", "incident_hour_of_the_day",
+          "number_of_vehicles_involved", "witnesses", "bodily_injuries",
+          "capital_gains", "capital_loss", "past_claims_count", "days_to_report",
+          "reported_claim_amount"
+        ]);
+        const claims = [];
+        for (let i = 1; i < lines.length; i++) {
+          if (!lines[i].trim()) continue;
+          const cols = parseCsvLine(lines[i]);
+          const obj = {};
+          headers.forEach((h, idx) => {
+            if (h === "fraud_reported" || h === "total_claim_amount") return;
+            const raw = (cols[idx] ?? "").trim();
+            obj[h] = numCols.has(h) ? (raw === "" ? null : Number(raw)) : raw;
+          });
+          claims.push(obj);
+        }
+        await scoreBatchClaims(claims);
+      };
+      reader.readAsText(file);
+    }
+
+    async function downloadSampleCsv() {
+      const res = await fetch("/sample-batch?count=50");
+      const rows = await res.json();
+      if (!rows.length) return;
+      const keys = Object.keys(rows[0]);
+      const csv = [keys.join(","), ...rows.map(r => keys.map(k => r[k] ?? "").join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "claimpulse_intake_batch.csv";
+      a.click();
+    }
+
+    // Workspace 4 & Sidebar Telemetry
+    async function refreshSidebarSnapshot() {
+      const res = await fetch("/health");
+      const h = await res.json();
+      const statusPill = document.getElementById("api-status-pill");
+      statusPill.className = `status-chip ${h.status === "healthy" ? "healthy" : "degraded"}`;
+      statusPill.innerHTML = `<span class="pulse-dot"></span>Engine ${h.status === "healthy" ? "Online" : "Degraded"}`;
+      document.getElementById("side-scored").textContent = h.total_scored_claims;
+      document.getElementById("side-latency").textContent = `${h.latency_p50_ms} ms`;
+    }
+
+    async function refreshTelemetry() {
+      const [hRes, lRes] = await Promise.all([fetch("/health"), fetch("/logs?limit=100")]);
+      const h = await hRes.json();
+      const logs = await lRes.json();
+      latestAuditLogs = logs;
+
+      const statusPill = document.getElementById("api-status-pill");
+      statusPill.className = `status-chip ${h.status === "healthy" ? "healthy" : "degraded"}`;
+      statusPill.innerHTML = `<span class="pulse-dot"></span>Engine ${h.status === "healthy" ? "Online" : "Degraded"}`;
+
+      document.getElementById("side-scored").textContent = h.total_scored_claims;
+      document.getElementById("side-latency").textContent = `${h.latency_p50_ms} ms`;
+
+      document.getElementById("tel-uptime").textContent = `${h.uptime_seconds.toFixed(0)} s`;
+      document.getElementById("tel-threads").textContent = `Worker Threads: ${h.cpu_threads}`;
+      document.getElementById("tel-memory").textContent = `${h.memory_mb} MB`;
+      document.getElementById("tel-latency").textContent = `${h.latency_p50_ms} ms`;
+      document.getElementById("tel-p99").textContent = `p99: ${h.latency_p99_ms} ms`;
+      document.getElementById("tel-count").textContent = h.total_scored_claims;
+      document.getElementById("tel-hashes").textContent = `XGB SHA: ${h.artifact_hashes?.fraud_model || "--"}`;
+
+      document.getElementById("fraud-bench-body").innerHTML = (h.model_benchmarks?.fraud || []).map(m => `
+        <tr>
+          <td style="font-weight: ${m.model.includes("XGBoost") ? "600" : "400"};">${escapeHtml(m.model)}</td>
+          <td class="mono">${m.pr_auc.toFixed(4)}</td>
+          <td class="mono">${m.roc_auc.toFixed(4)}</td>
+          <td class="mono">${m.f1_score.toFixed(4)}</td>
+          <td class="mono">${m.recall_at_5pct_fpr.toFixed(4)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("sev-bench-body").innerHTML = (h.model_benchmarks?.severity || []).map(m => `
+        <tr>
+          <td style="font-weight: ${m.model.includes("LightGBM") ? "600" : "400"};">${escapeHtml(m.model)}</td>
+          <td class="mono">$${m.rmse_usd.toLocaleString()}</td>
+          <td class="mono">$${m.mae_usd.toLocaleString()}</td>
+          <td class="mono">${m.r2_score.toFixed(4)}</td>
+        </tr>
+      `).join("");
+
+      const aBody = document.getElementById("audit-log-body");
+      if (!logs.length) {
+        aBody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--text-muted); padding: 20px;">No claims adjudicated in this session yet.</td></tr>`;
+        return;
+      }
+      aBody.innerHTML = logs.map(l => `
+        <tr>
+          <td class="mono">${new Date(l.timestamp * 1000).toLocaleTimeString()}</td>
+          <td class="mono">${escapeHtml(l.claim_id)}</td>
+          <td class="mono">${escapeHtml(l.policy_id)}</td>
+          <td><span class="badge ${l.triage_decision}">${l.triage_decision}</span></td>
+          <td class="mono">${(l.fraud_probability * 100).toFixed(1)}%</td>
+          <td class="mono">$${l.predicted_severity.toLocaleString()}</td>
+          <td class="mono">$${l.indicated_renewal_premium_usd.toLocaleString()}</td>
+          <td class="mono">${l.latency_ms} ms</td>
+          <td style="max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(l.top_driver || "")}">${escapeHtml(l.top_driver || "")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function exportAuditJson() {
+      const blob = new Blob([JSON.stringify(latestAuditLogs, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "claimpulse_audit_ledger.json";
+      a.click();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      initCatalogDropdowns();
+      await Promise.all([refreshTelemetry(), refreshDriftStatus()]);
+      applyPreset("fraud", false);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3308 @@
+{
+  "monitored_numeric_features": {
+    "customer_age": {
+      "mean": 41.58495,
+      "std": 12.623382411124998,
+      "median": 41.0,
+      "min": 18.0,
+      "max": 85.0,
+      "bin_edges": [
+        18.0,
+        25.0,
+        30.0,
+        35.0,
+        38.0,
+        41.0,
+        45.0,
+        48.0,
+        52.0,
+        58.0,
+        85.0
+      ],
+      "bin_proportions": [
+        0.0966,
+        0.0832,
+        0.11935,
+        0.08365,
+        0.08965,
+        0.12255,
+        0.08625,
+        0.09975,
+        0.11115,
+        0.10785
+      ]
+    },
+    "annual_premium": {
+      "mean": 1277.287175,
+      "std": 324.7357618706929,
+      "median": 1252.4650000000001,
+      "min": 400.0,
+      "max": 3022.59,
+      "bin_edges": [
+        400.0,
+        877.278,
+        1002.766,
+        1094.303,
+        1175.794,
+        1252.4650000000001,
+        1332.178,
+        1423.8890000000001,
+        1536.722,
+        1707.9490000000005,
+        3022.59
+      ],
+      "bin_proportions": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "claim_to_premium_ratio": {
+      "mean": 13.741856119386584,
+      "std": 12.453313596936361,
+      "median": 10.614697740509344,
+      "min": 0.11360313532433412,
+      "max": 113.76595367263374,
+      "bin_edges": [
+        0.11360313532433412,
+        1.8263012817096662,
+        2.8777717512555925,
+        4.886414552618635,
+        7.458356640843726,
+        10.614697740509344,
+        14.03523044112609,
+        17.75555459061447,
+        22.651846112336642,
+        30.18954521034254,
+        113.76595367263374
+      ],
+      "bin_proportions": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "claim_to_asset_value_ratio": {
+      "mean": 0.9674942507270069,
+      "std": 1.0965894922207244,
+      "median": 0.6757693315084299,
+      "min": 0.004871937319208444,
+      "max": 18.9861805488649,
+      "bin_edges": [
+        0.004871937319208444,
+        0.10211687913747713,
+        0.1819278627159954,
+        0.3140235624420614,
+        0.4775424838215136,
+        0.6757693315084299,
+        0.8864056002088383,
+        1.1297690471317479,
+        1.4674727849650477,
+        2.1260246330408723,
+        18.9861805488649
+      ],
+      "bin_proportions": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "days_to_report": {
+      "mean": 8.50175,
+      "std": 11.278674431753936,
+      "median": 4.0,
+      "min": 0.0,
+      "max": 45.0,
+      "bin_edges": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        7.0,
+        13.0,
+        29.0,
+        45.0
+      ],
+      "bin_proportions": [
+        0.0626,
+        0.1675,
+        0.1444,
+        0.114,
+        0.0874,
+        0.1115,
+        0.1078,
+        0.10445,
+        0.10035
+      ]
+    },
+    "prior_claims_velocity": {
+      "mean": 0.19442509085407686,
+      "std": 0.3131563308105736,
+      "median": 0.09090909090909091,
+      "min": 0.0,
+      "max": 3.6923076923076925,
+      "bin_edges": [
+        0.0,
+        0.09090909090909091,
+        0.1518987341772152,
+        0.21818181818181814,
+        0.31578947368421056,
+        0.5454545454545454,
+        3.6923076923076925
+      ],
+      "bin_proportions": [
+        0.4997,
+        0.099,
+        0.09845,
+        0.10075,
+        0.1007,
+        0.1014
+      ]
+    },
+    "witness_police_consistency_score": {
+      "mean": 0.5615899999999999,
+      "std": 0.33495771658524304,
+      "median": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "bin_edges": [
+        0.0,
+        0.4,
+        0.5,
+        0.6,
+        1.0
+      ],
+      "bin_proportions": [
+        0.1953,
+        0.21435,
+        0.1899,
+        0.40045
+      ]
+    },
+    "estimated_asset_value": {
+      "mean": 21822.838132211207,
+      "std": 10583.720149969995,
+      "median": 21257.640000000003,
+      "min": 4052.5551530189778,
+      "max": 52200.0,
+      "bin_edges": [
+        4052.5551530189778,
+        8255.204941334956,
+        12203.745403500003,
+        15943.230000000001,
+        18600.435,
+        21257.640000000003,
+        23675.696550000004,
+        25828.032600000006,
+        29160.000000000004,
+        35429.4,
+        52200.0
+      ],
+      "bin_proportions": [
+        0.0996,
+        0.09565,
+        0.104,
+        0.09335,
+        0.09865,
+        0.1083,
+        0.09955,
+        0.09915,
+        0.09805,
+        0.1037
+      ]
+    }
+  },
+  "simulation_cohort": [
+    {
+      "annual_premium": 1147.08,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.1613,
+      "predicted_severity_usd": 4615.79
+    },
+    {
+      "annual_premium": 1251.6,
+      "customer_tenure_months": 10,
+      "fraud_probability": 0.0129,
+      "predicted_severity_usd": 3002.96
+    },
+    {
+      "annual_premium": 1079.41,
+      "customer_tenure_months": 109,
+      "fraud_probability": 0.5622,
+      "predicted_severity_usd": 20086.06
+    },
+    {
+      "annual_premium": 1209.08,
+      "customer_tenure_months": 36,
+      "fraud_probability": 0.9951,
+      "predicted_severity_usd": 32747.47
+    },
+    {
+      "annual_premium": 1245.69,
+      "customer_tenure_months": 67,
+      "fraud_probability": 0.9378,
+      "predicted_severity_usd": 3376.43
+    },
+    {
+      "annual_premium": 1030.76,
+      "customer_tenure_months": 27,
+      "fraud_probability": 0.6632,
+      "predicted_severity_usd": 33066.06
+    },
+    {
+      "annual_premium": 865.99,
+      "customer_tenure_months": 27,
+      "fraud_probability": 0.0181,
+      "predicted_severity_usd": 11258.12
+    },
+    {
+      "annual_premium": 1129.52,
+      "customer_tenure_months": 78,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 37240.07
+    },
+    {
+      "annual_premium": 1119.82,
+      "customer_tenure_months": 39,
+      "fraud_probability": 0.154,
+      "predicted_severity_usd": 25535.91
+    },
+    {
+      "annual_premium": 1197.84,
+      "customer_tenure_months": 72,
+      "fraud_probability": 0.1766,
+      "predicted_severity_usd": 3313.86
+    },
+    {
+      "annual_premium": 1447.55,
+      "customer_tenure_months": 49,
+      "fraud_probability": 0.0006,
+      "predicted_severity_usd": 259.67
+    },
+    {
+      "annual_premium": 1128.8,
+      "customer_tenure_months": 54,
+      "fraud_probability": 0.0127,
+      "predicted_severity_usd": 30259.37
+    },
+    {
+      "annual_premium": 1170.24,
+      "customer_tenure_months": 18,
+      "fraud_probability": 0.206,
+      "predicted_severity_usd": 521.44
+    },
+    {
+      "annual_premium": 1041.99,
+      "customer_tenure_months": 28,
+      "fraud_probability": 0.0344,
+      "predicted_severity_usd": 10397.74
+    },
+    {
+      "annual_premium": 1344.68,
+      "customer_tenure_months": 162,
+      "fraud_probability": 0.0083,
+      "predicted_severity_usd": 15040.02
+    },
+    {
+      "annual_premium": 1455.69,
+      "customer_tenure_months": 32,
+      "fraud_probability": 0.7348,
+      "predicted_severity_usd": 30601.28
+    },
+    {
+      "annual_premium": 1620.15,
+      "customer_tenure_months": 35,
+      "fraud_probability": 0.0148,
+      "predicted_severity_usd": 29090.2
+    },
+    {
+      "annual_premium": 1146.3,
+      "customer_tenure_months": 100,
+      "fraud_probability": 0.0047,
+      "predicted_severity_usd": 7613.3
+    },
+    {
+      "annual_premium": 1728.06,
+      "customer_tenure_months": 37,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 33680.23
+    },
+    {
+      "annual_premium": 1383.6,
+      "customer_tenure_months": 310,
+      "fraud_probability": 0.0,
+      "predicted_severity_usd": 40708.65
+    },
+    {
+      "annual_premium": 1092.91,
+      "customer_tenure_months": 58,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 12334.2
+    },
+    {
+      "annual_premium": 1759.45,
+      "customer_tenure_months": 28,
+      "fraud_probability": 0.0226,
+      "predicted_severity_usd": 22086.96
+    },
+    {
+      "annual_premium": 1449.18,
+      "customer_tenure_months": 68,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 14432.59
+    },
+    {
+      "annual_premium": 1243.47,
+      "customer_tenure_months": 119,
+      "fraud_probability": 0.2689,
+      "predicted_severity_usd": 3195.26
+    },
+    {
+      "annual_premium": 1310.76,
+      "customer_tenure_months": 15,
+      "fraud_probability": 0.0198,
+      "predicted_severity_usd": 16941.76
+    },
+    {
+      "annual_premium": 1352.5,
+      "customer_tenure_months": 24,
+      "fraud_probability": 0.0553,
+      "predicted_severity_usd": 4548.81
+    },
+    {
+      "annual_premium": 1264.06,
+      "customer_tenure_months": 38,
+      "fraud_probability": 0.006,
+      "predicted_severity_usd": 10488.5
+    },
+    {
+      "annual_premium": 1279.69,
+      "customer_tenure_months": 53,
+      "fraud_probability": 0.9711,
+      "predicted_severity_usd": 8846.16
+    },
+    {
+      "annual_premium": 1157.12,
+      "customer_tenure_months": 87,
+      "fraud_probability": 0.1876,
+      "predicted_severity_usd": 13278.29
+    },
+    {
+      "annual_premium": 1637.77,
+      "customer_tenure_months": 23,
+      "fraud_probability": 0.0,
+      "predicted_severity_usd": 13440.19
+    },
+    {
+      "annual_premium": 1735.63,
+      "customer_tenure_months": 160,
+      "fraud_probability": 0.6497,
+      "predicted_severity_usd": 67461.28
+    },
+    {
+      "annual_premium": 1022.41,
+      "customer_tenure_months": 58,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 5119.76
+    },
+    {
+      "annual_premium": 1381.98,
+      "customer_tenure_months": 14,
+      "fraud_probability": 0.9133,
+      "predicted_severity_usd": 9026.95
+    },
+    {
+      "annual_premium": 2360.82,
+      "customer_tenure_months": 170,
+      "fraud_probability": 0.0383,
+      "predicted_severity_usd": 8140.44
+    },
+    {
+      "annual_premium": 1720.86,
+      "customer_tenure_months": 125,
+      "fraud_probability": 0.1216,
+      "predicted_severity_usd": 9801.02
+    },
+    {
+      "annual_premium": 1414.7,
+      "customer_tenure_months": 86,
+      "fraud_probability": 0.0464,
+      "predicted_severity_usd": 6786.11
+    },
+    {
+      "annual_premium": 974.48,
+      "customer_tenure_months": 115,
+      "fraud_probability": 0.4338,
+      "predicted_severity_usd": 10817.97
+    },
+    {
+      "annual_premium": 1373.07,
+      "customer_tenure_months": 37,
+      "fraud_probability": 0.0127,
+      "predicted_severity_usd": 25400.66
+    },
+    {
+      "annual_premium": 1819.75,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.081,
+      "predicted_severity_usd": 3642.49
+    },
+    {
+      "annual_premium": 1295.05,
+      "customer_tenure_months": 85,
+      "fraud_probability": 0.031,
+      "predicted_severity_usd": 22006.72
+    },
+    {
+      "annual_premium": 1974.08,
+      "customer_tenure_months": 116,
+      "fraud_probability": 0.0037,
+      "predicted_severity_usd": 37487.79
+    },
+    {
+      "annual_premium": 1108.57,
+      "customer_tenure_months": 22,
+      "fraud_probability": 0.9915,
+      "predicted_severity_usd": 58733.31
+    },
+    {
+      "annual_premium": 759.83,
+      "customer_tenure_months": 28,
+      "fraud_probability": 0.0127,
+      "predicted_severity_usd": 11598.83
+    },
+    {
+      "annual_premium": 968.78,
+      "customer_tenure_months": 105,
+      "fraud_probability": 0.5842,
+      "predicted_severity_usd": 14207.51
+    },
+    {
+      "annual_premium": 1181.53,
+      "customer_tenure_months": 32,
+      "fraud_probability": 0.006,
+      "predicted_severity_usd": 3026.54
+    },
+    {
+      "annual_premium": 1606.67,
+      "customer_tenure_months": 1,
+      "fraud_probability": 0.4408,
+      "predicted_severity_usd": 33583.87
+    },
+    {
+      "annual_premium": 1107.56,
+      "customer_tenure_months": 84,
+      "fraud_probability": 0.089,
+      "predicted_severity_usd": 533.51
+    },
+    {
+      "annual_premium": 1340.04,
+      "customer_tenure_months": 43,
+      "fraud_probability": 0.0207,
+      "predicted_severity_usd": 12747.74
+    },
+    {
+      "annual_premium": 1373.09,
+      "customer_tenure_months": 17,
+      "fraud_probability": 0.0198,
+      "predicted_severity_usd": 2644.48
+    },
+    {
+      "annual_premium": 989.95,
+      "customer_tenure_months": 19,
+      "fraud_probability": 0.1344,
+      "predicted_severity_usd": 6958.15
+    },
+    {
+      "annual_premium": 1539.85,
+      "customer_tenure_months": 8,
+      "fraud_probability": 0.0789,
+      "predicted_severity_usd": 11636.99
+    },
+    {
+      "annual_premium": 1484.8,
+      "customer_tenure_months": 48,
+      "fraud_probability": 0.1683,
+      "predicted_severity_usd": 8096.54
+    },
+    {
+      "annual_premium": 1150.43,
+      "customer_tenure_months": 1,
+      "fraud_probability": 0.3747,
+      "predicted_severity_usd": 6527.92
+    },
+    {
+      "annual_premium": 1175.87,
+      "customer_tenure_months": 59,
+      "fraud_probability": 0.0037,
+      "predicted_severity_usd": 2912.27
+    },
+    {
+      "annual_premium": 850.99,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.6302,
+      "predicted_severity_usd": 19383.05
+    },
+    {
+      "annual_premium": 1471.31,
+      "customer_tenure_months": 34,
+      "fraud_probability": 0.1407,
+      "predicted_severity_usd": 520.26
+    },
+    {
+      "annual_premium": 1803.18,
+      "customer_tenure_months": 30,
+      "fraud_probability": 0.0508,
+      "predicted_severity_usd": 7989.74
+    },
+    {
+      "annual_premium": 2206.38,
+      "customer_tenure_months": 42,
+      "fraud_probability": 0.964,
+      "predicted_severity_usd": 39176.65
+    },
+    {
+      "annual_premium": 1042.94,
+      "customer_tenure_months": 14,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 10377.68
+    },
+    {
+      "annual_premium": 965.6,
+      "customer_tenure_months": 13,
+      "fraud_probability": 0.0935,
+      "predicted_severity_usd": 20918.0
+    },
+    {
+      "annual_premium": 870.94,
+      "customer_tenure_months": 85,
+      "fraud_probability": 0.0,
+      "predicted_severity_usd": 264.87
+    },
+    {
+      "annual_premium": 696.31,
+      "customer_tenure_months": 1,
+      "fraud_probability": 0.3756,
+      "predicted_severity_usd": 22832.8
+    },
+    {
+      "annual_premium": 1627.01,
+      "customer_tenure_months": 47,
+      "fraud_probability": 0.0343,
+      "predicted_severity_usd": 3044.0
+    },
+    {
+      "annual_premium": 1332.44,
+      "customer_tenure_months": 2,
+      "fraud_probability": 0.1215,
+      "predicted_severity_usd": 677.28
+    },
+    {
+      "annual_premium": 1328.72,
+      "customer_tenure_months": 156,
+      "fraud_probability": 0.0096,
+      "predicted_severity_usd": 15996.02
+    },
+    {
+      "annual_premium": 1693.82,
+      "customer_tenure_months": 37,
+      "fraud_probability": 0.6859,
+      "predicted_severity_usd": 4986.21
+    },
+    {
+      "annual_premium": 1255.11,
+      "customer_tenure_months": 173,
+      "fraud_probability": 0.6744,
+      "predicted_severity_usd": 267.62
+    },
+    {
+      "annual_premium": 1268.2,
+      "customer_tenure_months": 108,
+      "fraud_probability": 0.3265,
+      "predicted_severity_usd": 3407.76
+    },
+    {
+      "annual_premium": 1699.33,
+      "customer_tenure_months": 12,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 2478.43
+    },
+    {
+      "annual_premium": 1480.02,
+      "customer_tenure_months": 93,
+      "fraud_probability": 0.0096,
+      "predicted_severity_usd": 21773.49
+    },
+    {
+      "annual_premium": 1097.16,
+      "customer_tenure_months": 121,
+      "fraud_probability": 0.0264,
+      "predicted_severity_usd": 2600.83
+    },
+    {
+      "annual_premium": 1321.13,
+      "customer_tenure_months": 93,
+      "fraud_probability": 0.0047,
+      "predicted_severity_usd": 3177.1
+    },
+    {
+      "annual_premium": 1577.64,
+      "customer_tenure_months": 78,
+      "fraud_probability": 0.0083,
+      "predicted_severity_usd": 20184.57
+    },
+    {
+      "annual_premium": 1472.35,
+      "customer_tenure_months": 206,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 2588.16
+    },
+    {
+      "annual_premium": 1189.39,
+      "customer_tenure_months": 5,
+      "fraud_probability": 0.9308,
+      "predicted_severity_usd": 24168.43
+    },
+    {
+      "annual_premium": 959.57,
+      "customer_tenure_months": 2,
+      "fraud_probability": 0.9964,
+      "predicted_severity_usd": 9915.06
+    },
+    {
+      "annual_premium": 1217.04,
+      "customer_tenure_months": 40,
+      "fraud_probability": 0.0277,
+      "predicted_severity_usd": 19990.4
+    },
+    {
+      "annual_premium": 893.74,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.4356,
+      "predicted_severity_usd": 22214.05
+    },
+    {
+      "annual_premium": 1548.73,
+      "customer_tenure_months": 29,
+      "fraud_probability": 0.0163,
+      "predicted_severity_usd": 3468.75
+    },
+    {
+      "annual_premium": 1630.7,
+      "customer_tenure_months": 0,
+      "fraud_probability": 0.7627,
+      "predicted_severity_usd": 10032.95
+    },
+    {
+      "annual_premium": 1255.08,
+      "customer_tenure_months": 95,
+      "fraud_probability": 0.0604,
+      "predicted_severity_usd": 19225.11
+    },
+    {
+      "annual_premium": 1395.12,
+      "customer_tenure_months": 1,
+      "fraud_probability": 0.8453,
+      "predicted_severity_usd": 7711.33
+    },
+    {
+      "annual_premium": 826.18,
+      "customer_tenure_months": 39,
+      "fraud_probability": 0.1274,
+      "predicted_severity_usd": 4450.13
+    },
+    {
+      "annual_premium": 1237.9,
+      "customer_tenure_months": 83,
+      "fraud_probability": 0.0562,
+      "predicted_severity_usd": 10883.89
+    },
+    {
+      "annual_premium": 1066.94,
+      "customer_tenure_months": 20,
+      "fraud_probability": 0.0179,
+      "predicted_severity_usd": 19032.43
+    },
+    {
+      "annual_premium": 1418.07,
+      "customer_tenure_months": 6,
+      "fraud_probability": 0.0343,
+      "predicted_severity_usd": 38761.94
+    },
+    {
+      "annual_premium": 986.26,
+      "customer_tenure_months": 198,
+      "fraud_probability": 0.0097,
+      "predicted_severity_usd": 14606.58
+    },
+    {
+      "annual_premium": 1297.48,
+      "customer_tenure_months": 7,
+      "fraud_probability": 0.0055,
+      "predicted_severity_usd": 10488.17
+    },
+    {
+      "annual_premium": 1553.3,
+      "customer_tenure_months": 139,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 3489.89
+    },
+    {
+      "annual_premium": 1322.55,
+      "customer_tenure_months": 97,
+      "fraud_probability": 0.0212,
+      "predicted_severity_usd": 3211.85
+    },
+    {
+      "annual_premium": 1163.38,
+      "customer_tenure_months": 61,
+      "fraud_probability": 0.4694,
+      "predicted_severity_usd": 11652.37
+    },
+    {
+      "annual_premium": 1454.25,
+      "customer_tenure_months": 88,
+      "fraud_probability": 0.2576,
+      "predicted_severity_usd": 31970.27
+    },
+    {
+      "annual_premium": 548.19,
+      "customer_tenure_months": 57,
+      "fraud_probability": 0.8002,
+      "predicted_severity_usd": 31086.25
+    },
+    {
+      "annual_premium": 1253.77,
+      "customer_tenure_months": 64,
+      "fraud_probability": 0.0343,
+      "predicted_severity_usd": 18006.19
+    },
+    {
+      "annual_premium": 1253.11,
+      "customer_tenure_months": 72,
+      "fraud_probability": 0.0206,
+      "predicted_severity_usd": 8415.21
+    },
+    {
+      "annual_premium": 1324.6,
+      "customer_tenure_months": 56,
+      "fraud_probability": 0.0,
+      "predicted_severity_usd": 263.28
+    },
+    {
+      "annual_premium": 1286.31,
+      "customer_tenure_months": 156,
+      "fraud_probability": 0.0047,
+      "predicted_severity_usd": 16715.83
+    },
+    {
+      "annual_premium": 1622.91,
+      "customer_tenure_months": 95,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 2997.42
+    },
+    {
+      "annual_premium": 1154.29,
+      "customer_tenure_months": 27,
+      "fraud_probability": 0.0067,
+      "predicted_severity_usd": 9324.66
+    },
+    {
+      "annual_premium": 1478.62,
+      "customer_tenure_months": 173,
+      "fraud_probability": 0.7064,
+      "predicted_severity_usd": 13048.97
+    },
+    {
+      "annual_premium": 1457.32,
+      "customer_tenure_months": 53,
+      "fraud_probability": 0.05,
+      "predicted_severity_usd": 1441.72
+    },
+    {
+      "annual_premium": 1194.23,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.0146,
+      "predicted_severity_usd": 262.17
+    },
+    {
+      "annual_premium": 1715.21,
+      "customer_tenure_months": 29,
+      "fraud_probability": 0.0604,
+      "predicted_severity_usd": 3831.91
+    },
+    {
+      "annual_premium": 827.61,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.9228,
+      "predicted_severity_usd": 3706.62
+    },
+    {
+      "annual_premium": 1007.32,
+      "customer_tenure_months": 13,
+      "fraud_probability": 0.1628,
+      "predicted_severity_usd": 24539.31
+    },
+    {
+      "annual_premium": 778.2,
+      "customer_tenure_months": 61,
+      "fraud_probability": 0.0663,
+      "predicted_severity_usd": 9415.23
+    },
+    {
+      "annual_premium": 1284.44,
+      "customer_tenure_months": 77,
+      "fraud_probability": 0.1428,
+      "predicted_severity_usd": 7578.18
+    },
+    {
+      "annual_premium": 878.08,
+      "customer_tenure_months": 40,
+      "fraud_probability": 0.08,
+      "predicted_severity_usd": 15556.92
+    },
+    {
+      "annual_premium": 1314.17,
+      "customer_tenure_months": 156,
+      "fraud_probability": 0.0215,
+      "predicted_severity_usd": 2961.23
+    },
+    {
+      "annual_premium": 1635.23,
+      "customer_tenure_months": 141,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 45096.76
+    },
+    {
+      "annual_premium": 977.25,
+      "customer_tenure_months": 64,
+      "fraud_probability": 0.0127,
+      "predicted_severity_usd": 9468.44
+    },
+    {
+      "annual_premium": 820.14,
+      "customer_tenure_months": 61,
+      "fraud_probability": 0.0838,
+      "predicted_severity_usd": 11140.79
+    },
+    {
+      "annual_premium": 1258.3,
+      "customer_tenure_months": 111,
+      "fraud_probability": 0.0272,
+      "predicted_severity_usd": 15430.89
+    },
+    {
+      "annual_premium": 750.03,
+      "customer_tenure_months": 0,
+      "fraud_probability": 0.2797,
+      "predicted_severity_usd": 1360.05
+    },
+    {
+      "annual_premium": 1201.29,
+      "customer_tenure_months": 36,
+      "fraud_probability": 0.151,
+      "predicted_severity_usd": 7423.35
+    },
+    {
+      "annual_premium": 1311.0,
+      "customer_tenure_months": 34,
+      "fraud_probability": 0.1077,
+      "predicted_severity_usd": 23299.04
+    },
+    {
+      "annual_premium": 1713.62,
+      "customer_tenure_months": 54,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 15721.34
+    },
+    {
+      "annual_premium": 758.63,
+      "customer_tenure_months": 93,
+      "fraud_probability": 0.6352,
+      "predicted_severity_usd": 29314.06
+    },
+    {
+      "annual_premium": 1095.73,
+      "customer_tenure_months": 27,
+      "fraud_probability": 0.0097,
+      "predicted_severity_usd": 12489.16
+    },
+    {
+      "annual_premium": 1075.8,
+      "customer_tenure_months": 76,
+      "fraud_probability": 0.0096,
+      "predicted_severity_usd": 16293.5
+    },
+    {
+      "annual_premium": 1636.68,
+      "customer_tenure_months": 21,
+      "fraud_probability": 0.2218,
+      "predicted_severity_usd": 4189.24
+    },
+    {
+      "annual_premium": 1420.33,
+      "customer_tenure_months": 0,
+      "fraud_probability": 0.9863,
+      "predicted_severity_usd": 3372.95
+    },
+    {
+      "annual_premium": 1248.08,
+      "customer_tenure_months": 43,
+      "fraud_probability": 0.6329,
+      "predicted_severity_usd": 40395.32
+    },
+    {
+      "annual_premium": 639.82,
+      "customer_tenure_months": 120,
+      "fraud_probability": 0.1011,
+      "predicted_severity_usd": 13880.29
+    },
+    {
+      "annual_premium": 1021.23,
+      "customer_tenure_months": 145,
+      "fraud_probability": 0.2141,
+      "predicted_severity_usd": 4703.74
+    },
+    {
+      "annual_premium": 1042.06,
+      "customer_tenure_months": 44,
+      "fraud_probability": 0.031,
+      "predicted_severity_usd": 38555.67
+    },
+    {
+      "annual_premium": 1057.31,
+      "customer_tenure_months": 26,
+      "fraud_probability": 0.4131,
+      "predicted_severity_usd": 547.41
+    },
+    {
+      "annual_premium": 1651.67,
+      "customer_tenure_months": 34,
+      "fraud_probability": 0.0096,
+      "predicted_severity_usd": 22670.67
+    },
+    {
+      "annual_premium": 1181.1,
+      "customer_tenure_months": 101,
+      "fraud_probability": 0.0332,
+      "predicted_severity_usd": 7218.29
+    },
+    {
+      "annual_premium": 852.42,
+      "customer_tenure_months": 43,
+      "fraud_probability": 0.9255,
+      "predicted_severity_usd": 7434.7
+    },
+    {
+      "annual_premium": 814.95,
+      "customer_tenure_months": 11,
+      "fraud_probability": 0.1345,
+      "predicted_severity_usd": 12972.97
+    },
+    {
+      "annual_premium": 1394.6,
+      "customer_tenure_months": 42,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 23423.9
+    },
+    {
+      "annual_premium": 1821.54,
+      "customer_tenure_months": 76,
+      "fraud_probability": 0.4041,
+      "predicted_severity_usd": 469.72
+    },
+    {
+      "annual_premium": 910.69,
+      "customer_tenure_months": 20,
+      "fraud_probability": 0.0129,
+      "predicted_severity_usd": 2684.39
+    },
+    {
+      "annual_premium": 1468.64,
+      "customer_tenure_months": 21,
+      "fraud_probability": 0.0343,
+      "predicted_severity_usd": 26775.46
+    },
+    {
+      "annual_premium": 888.49,
+      "customer_tenure_months": 85,
+      "fraud_probability": 0.0429,
+      "predicted_severity_usd": 2491.25
+    },
+    {
+      "annual_premium": 1533.95,
+      "customer_tenure_months": 266,
+      "fraud_probability": 0.003,
+      "predicted_severity_usd": 261.14
+    },
+    {
+      "annual_premium": 735.4,
+      "customer_tenure_months": 30,
+      "fraud_probability": 0.0146,
+      "predicted_severity_usd": 19346.38
+    },
+    {
+      "annual_premium": 959.11,
+      "customer_tenure_months": 90,
+      "fraud_probability": 0.0179,
+      "predicted_severity_usd": 5909.1
+    },
+    {
+      "annual_premium": 1095.41,
+      "customer_tenure_months": 48,
+      "fraud_probability": 0.0277,
+      "predicted_severity_usd": 15509.1
+    },
+    {
+      "annual_premium": 1694.75,
+      "customer_tenure_months": 39,
+      "fraud_probability": 0.0397,
+      "predicted_severity_usd": 4846.33
+    },
+    {
+      "annual_premium": 883.35,
+      "customer_tenure_months": 71,
+      "fraud_probability": 0.0303,
+      "predicted_severity_usd": 25463.17
+    },
+    {
+      "annual_premium": 1188.71,
+      "customer_tenure_months": 30,
+      "fraud_probability": 0.0627,
+      "predicted_severity_usd": 14505.9
+    },
+    {
+      "annual_premium": 1076.02,
+      "customer_tenure_months": 105,
+      "fraud_probability": 0.0,
+      "predicted_severity_usd": 23099.05
+    },
+    {
+      "annual_premium": 1311.7,
+      "customer_tenure_months": 20,
+      "fraud_probability": 0.1085,
+      "predicted_severity_usd": 2732.76
+    },
+    {
+      "annual_premium": 1742.7,
+      "customer_tenure_months": 154,
+      "fraud_probability": 0.1876,
+      "predicted_severity_usd": 5971.78
+    },
+    {
+      "annual_premium": 909.47,
+      "customer_tenure_months": 2,
+      "fraud_probability": 0.9251,
+      "predicted_severity_usd": 16502.33
+    },
+    {
+      "annual_premium": 1356.06,
+      "customer_tenure_months": 57,
+      "fraud_probability": 0.022,
+      "predicted_severity_usd": 8427.72
+    },
+    {
+      "annual_premium": 949.72,
+      "customer_tenure_months": 58,
+      "fraud_probability": 0.0344,
+      "predicted_severity_usd": 11704.06
+    },
+    {
+      "annual_premium": 740.21,
+      "customer_tenure_months": 156,
+      "fraud_probability": 0.6299,
+      "predicted_severity_usd": 25500.55
+    },
+    {
+      "annual_premium": 1297.5,
+      "customer_tenure_months": 98,
+      "fraud_probability": 0.109,
+      "predicted_severity_usd": 21475.51
+    },
+    {
+      "annual_premium": 1288.78,
+      "customer_tenure_months": 71,
+      "fraud_probability": 0.0097,
+      "predicted_severity_usd": 6515.96
+    },
+    {
+      "annual_premium": 978.06,
+      "customer_tenure_months": 80,
+      "fraud_probability": 0.0196,
+      "predicted_severity_usd": 4913.73
+    },
+    {
+      "annual_premium": 1085.63,
+      "customer_tenure_months": 24,
+      "fraud_probability": 0.008,
+      "predicted_severity_usd": 2509.94
+    },
+    {
+      "annual_premium": 1352.3,
+      "customer_tenure_months": 6,
+      "fraud_probability": 0.9931,
+      "predicted_severity_usd": 42042.65
+    },
+    {
+      "annual_premium": 1480.5,
+      "customer_tenure_months": 96,
+      "fraud_probability": 0.0231,
+      "predicted_severity_usd": 16004.48
+    },
+    {
+      "annual_premium": 1479.4,
+      "customer_tenure_months": 34,
+      "fraud_probability": 0.7064,
+      "predicted_severity_usd": 3749.68
+    },
+    {
+      "annual_premium": 1450.11,
+      "customer_tenure_months": 19,
+      "fraud_probability": 0.9834,
+      "predicted_severity_usd": 21139.7
+    },
+    {
+      "annual_premium": 874.58,
+      "customer_tenure_months": 10,
+      "fraud_probability": 0.3808,
+      "predicted_severity_usd": 30171.36
+    },
+    {
+      "annual_premium": 1370.88,
+      "customer_tenure_months": 58,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 17337.29
+    },
+    {
+      "annual_premium": 1346.19,
+      "customer_tenure_months": 34,
+      "fraud_probability": 0.0872,
+      "predicted_severity_usd": 21371.45
+    },
+    {
+      "annual_premium": 934.89,
+      "customer_tenure_months": 42,
+      "fraud_probability": 0.1497,
+      "predicted_severity_usd": 27659.48
+    },
+    {
+      "annual_premium": 776.34,
+      "customer_tenure_months": 113,
+      "fraud_probability": 0.4131,
+      "predicted_severity_usd": 18415.75
+    },
+    {
+      "annual_premium": 1194.27,
+      "customer_tenure_months": 56,
+      "fraud_probability": 0.0799,
+      "predicted_severity_usd": 3599.87
+    },
+    {
+      "annual_premium": 1331.98,
+      "customer_tenure_months": 27,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 20127.03
+    },
+    {
+      "annual_premium": 1377.49,
+      "customer_tenure_months": 6,
+      "fraud_probability": 0.6113,
+      "predicted_severity_usd": 10223.84
+    },
+    {
+      "annual_premium": 1047.49,
+      "customer_tenure_months": 25,
+      "fraud_probability": 0.1587,
+      "predicted_severity_usd": 7354.65
+    },
+    {
+      "annual_premium": 1078.83,
+      "customer_tenure_months": 44,
+      "fraud_probability": 0.0231,
+      "predicted_severity_usd": 6342.41
+    },
+    {
+      "annual_premium": 1740.47,
+      "customer_tenure_months": 56,
+      "fraud_probability": 0.0449,
+      "predicted_severity_usd": 4590.54
+    },
+    {
+      "annual_premium": 1424.02,
+      "customer_tenure_months": 69,
+      "fraud_probability": 0.2218,
+      "predicted_severity_usd": 7388.26
+    },
+    {
+      "annual_premium": 980.11,
+      "customer_tenure_months": 68,
+      "fraud_probability": 1.0,
+      "predicted_severity_usd": 19754.92
+    },
+    {
+      "annual_premium": 1154.9,
+      "customer_tenure_months": 20,
+      "fraud_probability": 0.9851,
+      "predicted_severity_usd": 4233.54
+    },
+    {
+      "annual_premium": 1738.91,
+      "customer_tenure_months": 41,
+      "fraud_probability": 0.1237,
+      "predicted_severity_usd": 28750.44
+    },
+    {
+      "annual_premium": 994.49,
+      "customer_tenure_months": 80,
+      "fraud_probability": 0.1012,
+      "predicted_severity_usd": 2685.29
+    },
+    {
+      "annual_premium": 1122.37,
+      "customer_tenure_months": 77,
+      "fraud_probability": 0.111,
+      "predicted_severity_usd": 14295.95
+    },
+    {
+      "annual_premium": 1429.89,
+      "customer_tenure_months": 33,
+      "fraud_probability": 0.013,
+      "predicted_severity_usd": 736.32
+    },
+    {
+      "annual_premium": 1960.92,
+      "customer_tenure_months": 147,
+      "fraud_probability": 0.168,
+      "predicted_severity_usd": 47679.79
+    },
+    {
+      "annual_premium": 1871.71,
+      "customer_tenure_months": 74,
+      "fraud_probability": 0.9951,
+      "predicted_severity_usd": 63746.89
+    },
+    {
+      "annual_premium": 1460.37,
+      "customer_tenure_months": 14,
+      "fraud_probability": 0.2141,
+      "predicted_severity_usd": 2336.91
+    },
+    {
+      "annual_premium": 1445.2,
+      "customer_tenure_months": 57,
+      "fraud_probability": 0.0053,
+      "predicted_severity_usd": 23208.71
+    },
+    {
+      "annual_premium": 1029.34,
+      "customer_tenure_months": 6,
+      "fraud_probability": 0.0231,
+      "predicted_severity_usd": 6491.67
+    },
+    {
+      "annual_premium": 1281.92,
+      "customer_tenure_months": 24,
+      "fraud_probability": 0.0461,
+      "predicted_severity_usd": 8192.93
+    },
+    {
+      "annual_premium": 1188.81,
+      "customer_tenure_months": 139,
+      "fraud_probability": 0.003,
+      "predicted_severity_usd": 25265.47
+    },
+    {
+      "annual_premium": 1171.03,
+      "customer_tenure_months": 0,
+      "fraud_probability": 0.9915,
+      "predicted_severity_usd": 34711.98
+    },
+    {
+      "annual_premium": 1158.42,
+      "customer_tenure_months": 39,
+      "fraud_probability": 0.0,
+      "predicted_severity_usd": 13441.57
+    },
+    {
+      "annual_premium": 1459.73,
+      "customer_tenure_months": 27,
+      "fraud_probability": 0.1849,
+      "predicted_severity_usd": 13479.06
+    },
+    {
+      "annual_premium": 852.64,
+      "customer_tenure_months": 103,
+      "fraud_probability": 0.2141,
+      "predicted_severity_usd": 8180.11
+    },
+    {
+      "annual_premium": 657.05,
+      "customer_tenure_months": 0,
+      "fraud_probability": 0.3808,
+      "predicted_severity_usd": 12981.65
+    },
+    {
+      "annual_premium": 667.87,
+      "customer_tenure_months": 125,
+      "fraud_probability": 0.0223,
+      "predicted_severity_usd": 10685.72
+    },
+    {
+      "annual_premium": 1468.78,
+      "customer_tenure_months": 88,
+      "fraud_probability": 0.0291,
+      "predicted_severity_usd": 39815.08
+    },
+    {
+      "annual_premium": 2341.91,
+      "customer_tenure_months": 23,
+      "fraud_probability": 0.0733,
+      "predicted_severity_usd": 9486.05
+    },
+    {
+      "annual_premium": 947.72,
+      "customer_tenure_months": 56,
+      "fraud_probability": 0.0189,
+      "predicted_severity_usd": 13118.12
+    },
+    {
+      "annual_premium": 1505.45,
+      "customer_tenure_months": 25,
+      "fraud_probability": 0.8787,
+      "predicted_severity_usd": 33565.32
+    },
+    {
+      "annual_premium": 1116.93,
+      "customer_tenure_months": 171,
+      "fraud_probability": 0.0083,
+      "predicted_severity_usd": 13279.21
+    },
+    {
+      "annual_premium": 1044.37,
+      "customer_tenure_months": 16,
+      "fraud_probability": 0.0482,
+      "predicted_severity_usd": 26291.49
+    },
+    {
+      "annual_premium": 825.11,
+      "customer_tenure_months": 62,
+      "fraud_probability": 0.0845,
+      "predicted_severity_usd": 2444.75
+    },
+    {
+      "annual_premium": 1236.51,
+      "customer_tenure_months": 0,
+      "fraud_probability": 0.0416,
+      "predicted_severity_usd": 14164.53
+    },
+    {
+      "annual_premium": 1899.14,
+      "customer_tenure_months": 33,
+      "fraud_probability": 0.0146,
+      "predicted_severity_usd": 14764.25
+    },
+    {
+      "annual_premium": 753.19,
+      "customer_tenure_months": 89,
+      "fraud_probability": 0.2576,
+      "predicted_severity_usd": 4595.72
+    },
+    {
+      "annual_premium": 1295.3,
+      "customer_tenure_months": 60,
+      "fraud_probability": 0.1805,
+      "predicted_severity_usd": 16288.69
+    },
+    {
+      "annual_premium": 1488.63,
+      "customer_tenure_months": 55,
+      "fraud_probability": 0.0732,
+      "predicted_severity_usd": 7246.89
+    },
+    {
+      "annual_premium": 969.76,
+      "customer_tenure_months": 47,
+      "fraud_probability": 0.0916,
+      "predicted_severity_usd": 10398.84
+    },
+    {
+      "annual_premium": 1331.38,
+      "customer_tenure_months": 95,
+      "fraud_probability": 0.0291,
+      "predicted_severity_usd": 12105.07
+    },
+    {
+      "annual_premium": 1527.37,
+      "customer_tenure_months": 83,
+      "fraud_probability": 0.0124,
+      "predicted_severity_usd": 3652.1
+    },
+    {
+      "annual_premium": 861.96,
+      "customer_tenure_months": 110,
+      "fraud_probability": 0.0179,
+      "predicted_severity_usd": 5204.67
+    },
+    {
+      "annual_premium": 1271.69,
+      "customer_tenure_months": 72,
+      "fraud_probability": 0.0198,
+      "predicted_severity_usd": 17388.41
+    },
+    {
+      "annual_premium": 1189.56,
+      "customer_tenure_months": 11,
+      "fraud_probability": 0.0592,
+      "predicted_severity_usd": 31850.64
+    },
+    {
+      "annual_premium": 1531.49,
+      "customer_tenure_months": 11,
+      "fraud_probability": 0.9763,
+      "predicted_severity_usd": 21717.16
+    },
+    {
+      "annual_premium": 1099.59,
+      "customer_tenure_months": 108,
+      "fraud_probability": 0.9977,
+      "predicted_severity_usd": 50250.6
+    },
+    {
+      "annual_premium": 1644.25,
+      "customer_tenure_months": 20,
+      "fraud_probability": 0.0053,
+      "predicted_severity_usd": 3914.73
+    },
+    {
+      "annual_premium": 1419.95,
+      "customer_tenure_months": 134,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 6198.15
+    },
+    {
+      "annual_premium": 1296.49,
+      "customer_tenure_months": 96,
+      "fraud_probability": 0.0097,
+      "predicted_severity_usd": 39336.98
+    },
+    {
+      "annual_premium": 1380.05,
+      "customer_tenure_months": 28,
+      "fraud_probability": 0.0096,
+      "predicted_severity_usd": 18669.55
+    },
+    {
+      "annual_premium": 1513.15,
+      "customer_tenure_months": 112,
+      "fraud_probability": 0.0006,
+      "predicted_severity_usd": 12874.88
+    },
+    {
+      "annual_premium": 1242.01,
+      "customer_tenure_months": 92,
+      "fraud_probability": 0.0096,
+      "predicted_severity_usd": 15246.31
+    },
+    {
+      "annual_premium": 1456.51,
+      "customer_tenure_months": 89,
+      "fraud_probability": 0.1805,
+      "predicted_severity_usd": 10030.03
+    },
+    {
+      "annual_premium": 1134.15,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.9977,
+      "predicted_severity_usd": 29785.75
+    },
+    {
+      "annual_premium": 988.7,
+      "customer_tenure_months": 126,
+      "fraud_probability": 0.8453,
+      "predicted_severity_usd": 39692.93
+    },
+    {
+      "annual_premium": 1753.94,
+      "customer_tenure_months": 71,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 4085.3
+    },
+    {
+      "annual_premium": 1132.74,
+      "customer_tenure_months": 105,
+      "fraud_probability": 0.9378,
+      "predicted_severity_usd": 24644.76
+    },
+    {
+      "annual_premium": 1265.15,
+      "customer_tenure_months": 25,
+      "fraud_probability": 0.5899,
+      "predicted_severity_usd": 23362.87
+    },
+    {
+      "annual_premium": 1497.48,
+      "customer_tenure_months": 45,
+      "fraud_probability": 0.9964,
+      "predicted_severity_usd": 43181.54
+    },
+    {
+      "annual_premium": 748.65,
+      "customer_tenure_months": 102,
+      "fraud_probability": 0.9908,
+      "predicted_severity_usd": 28252.99
+    },
+    {
+      "annual_premium": 1146.47,
+      "customer_tenure_months": 126,
+      "fraud_probability": 0.9403,
+      "predicted_severity_usd": 3061.67
+    },
+    {
+      "annual_premium": 841.74,
+      "customer_tenure_months": 5,
+      "fraud_probability": 0.1127,
+      "predicted_severity_usd": 12289.25
+    },
+    {
+      "annual_premium": 1094.11,
+      "customer_tenure_months": 21,
+      "fraud_probability": 0.0163,
+      "predicted_severity_usd": 1872.78
+    },
+    {
+      "annual_premium": 1711.44,
+      "customer_tenure_months": 71,
+      "fraud_probability": 0.0787,
+      "predicted_severity_usd": 4746.2
+    },
+    {
+      "annual_premium": 1568.24,
+      "customer_tenure_months": 18,
+      "fraud_probability": 0.0096,
+      "predicted_severity_usd": 18227.1
+    },
+    {
+      "annual_premium": 1161.77,
+      "customer_tenure_months": 18,
+      "fraud_probability": 0.0705,
+      "predicted_severity_usd": 12786.76
+    },
+    {
+      "annual_premium": 1471.0,
+      "customer_tenure_months": 25,
+      "fraud_probability": 0.0201,
+      "predicted_severity_usd": 37304.26
+    },
+    {
+      "annual_premium": 1062.44,
+      "customer_tenure_months": 127,
+      "fraud_probability": 0.0148,
+      "predicted_severity_usd": 2754.53
+    },
+    {
+      "annual_premium": 950.95,
+      "customer_tenure_months": 93,
+      "fraud_probability": 0.0352,
+      "predicted_severity_usd": 16556.16
+    },
+    {
+      "annual_premium": 1121.52,
+      "customer_tenure_months": 0,
+      "fraud_probability": 0.1682,
+      "predicted_severity_usd": 2926.92
+    },
+    {
+      "annual_premium": 1633.51,
+      "customer_tenure_months": 219,
+      "fraud_probability": 0.8577,
+      "predicted_severity_usd": 27481.61
+    },
+    {
+      "annual_premium": 1342.07,
+      "customer_tenure_months": 60,
+      "fraud_probability": 0.0593,
+      "predicted_severity_usd": 12087.27
+    },
+    {
+      "annual_premium": 707.23,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.563,
+      "predicted_severity_usd": 12856.47
+    },
+    {
+      "annual_premium": 1164.93,
+      "customer_tenure_months": 79,
+      "fraud_probability": 0.0041,
+      "predicted_severity_usd": 16197.73
+    },
+    {
+      "annual_premium": 1729.63,
+      "customer_tenure_months": 206,
+      "fraud_probability": 0.0873,
+      "predicted_severity_usd": 12982.41
+    },
+    {
+      "annual_premium": 1080.91,
+      "customer_tenure_months": 85,
+      "fraud_probability": 0.0067,
+      "predicted_severity_usd": 5819.44
+    },
+    {
+      "annual_premium": 868.84,
+      "customer_tenure_months": 74,
+      "fraud_probability": 0.0301,
+      "predicted_severity_usd": 9014.75
+    },
+    {
+      "annual_premium": 1033.03,
+      "customer_tenure_months": 76,
+      "fraud_probability": 0.0179,
+      "predicted_severity_usd": 6026.08
+    },
+    {
+      "annual_premium": 1825.33,
+      "customer_tenure_months": 48,
+      "fraud_probability": 0.0798,
+      "predicted_severity_usd": 29062.88
+    },
+    {
+      "annual_premium": 793.23,
+      "customer_tenure_months": 51,
+      "fraud_probability": 0.9915,
+      "predicted_severity_usd": 23965.2
+    },
+    {
+      "annual_premium": 1520.76,
+      "customer_tenure_months": 54,
+      "fraud_probability": 0.9834,
+      "predicted_severity_usd": 27801.12
+    },
+    {
+      "annual_premium": 903.52,
+      "customer_tenure_months": 62,
+      "fraud_probability": 0.186,
+      "predicted_severity_usd": 21066.38
+    },
+    {
+      "annual_premium": 1006.49,
+      "customer_tenure_months": 60,
+      "fraud_probability": 0.013,
+      "predicted_severity_usd": 19463.92
+    },
+    {
+      "annual_premium": 1082.71,
+      "customer_tenure_months": 5,
+      "fraud_probability": 0.006,
+      "predicted_severity_usd": 7678.82
+    },
+    {
+      "annual_premium": 1416.98,
+      "customer_tenure_months": 60,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 6310.79
+    },
+    {
+      "annual_premium": 1014.53,
+      "customer_tenure_months": 10,
+      "fraud_probability": 0.0181,
+      "predicted_severity_usd": 21638.48
+    },
+    {
+      "annual_premium": 848.62,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.4681,
+      "predicted_severity_usd": 17066.22
+    },
+    {
+      "annual_premium": 874.53,
+      "customer_tenure_months": 35,
+      "fraud_probability": 0.1179,
+      "predicted_severity_usd": 13174.44
+    },
+    {
+      "annual_premium": 1230.29,
+      "customer_tenure_months": 83,
+      "fraud_probability": 0.1131,
+      "predicted_severity_usd": 4378.05
+    },
+    {
+      "annual_premium": 737.76,
+      "customer_tenure_months": 25,
+      "fraud_probability": 0.1139,
+      "predicted_severity_usd": 32378.36
+    },
+    {
+      "annual_premium": 1404.46,
+      "customer_tenure_months": 38,
+      "fraud_probability": 0.0863,
+      "predicted_severity_usd": 9534.98
+    },
+    {
+      "annual_premium": 1041.68,
+      "customer_tenure_months": 2,
+      "fraud_probability": 0.5863,
+      "predicted_severity_usd": 8188.15
+    },
+    {
+      "annual_premium": 1223.25,
+      "customer_tenure_months": 81,
+      "fraud_probability": 0.4449,
+      "predicted_severity_usd": 15834.65
+    },
+    {
+      "annual_premium": 1241.63,
+      "customer_tenure_months": 35,
+      "fraud_probability": 0.54,
+      "predicted_severity_usd": 9200.57
+    },
+    {
+      "annual_premium": 1674.49,
+      "customer_tenure_months": 139,
+      "fraud_probability": 0.0556,
+      "predicted_severity_usd": 4912.91
+    },
+    {
+      "annual_premium": 1080.33,
+      "customer_tenure_months": 21,
+      "fraud_probability": 0.0312,
+      "predicted_severity_usd": 48172.76
+    },
+    {
+      "annual_premium": 1457.11,
+      "customer_tenure_months": 185,
+      "fraud_probability": 0.2436,
+      "predicted_severity_usd": 8885.25
+    },
+    {
+      "annual_premium": 1371.56,
+      "customer_tenure_months": 67,
+      "fraud_probability": 0.0033,
+      "predicted_severity_usd": 4929.85
+    },
+    {
+      "annual_premium": 1541.27,
+      "customer_tenure_months": 66,
+      "fraud_probability": 0.9915,
+      "predicted_severity_usd": 19068.74
+    },
+    {
+      "annual_premium": 1279.74,
+      "customer_tenure_months": 44,
+      "fraud_probability": 0.0146,
+      "predicted_severity_usd": 2080.81
+    },
+    {
+      "annual_premium": 1648.43,
+      "customer_tenure_months": 88,
+      "fraud_probability": 0.0083,
+      "predicted_severity_usd": 19537.34
+    },
+    {
+      "annual_premium": 1138.84,
+      "customer_tenure_months": 80,
+      "fraud_probability": 0.0767,
+      "predicted_severity_usd": 36202.4
+    },
+    {
+      "annual_premium": 1110.24,
+      "customer_tenure_months": 8,
+      "fraud_probability": 0.039,
+      "predicted_severity_usd": 256.25
+    },
+    {
+      "annual_premium": 1108.59,
+      "customer_tenure_months": 60,
+      "fraud_probability": 0.1272,
+      "predicted_severity_usd": 17401.44
+    },
+    {
+      "annual_premium": 1589.98,
+      "customer_tenure_months": 89,
+      "fraud_probability": 0.0733,
+      "predicted_severity_usd": 4325.05
+    },
+    {
+      "annual_premium": 1450.68,
+      "customer_tenure_months": 93,
+      "fraud_probability": 0.0452,
+      "predicted_severity_usd": 17831.22
+    },
+    {
+      "annual_premium": 1866.89,
+      "customer_tenure_months": 63,
+      "fraud_probability": 0.3308,
+      "predicted_severity_usd": 39606.19
+    },
+    {
+      "annual_premium": 1096.31,
+      "customer_tenure_months": 19,
+      "fraud_probability": 0.0006,
+      "predicted_severity_usd": 25471.33
+    },
+    {
+      "annual_premium": 1655.51,
+      "customer_tenure_months": 6,
+      "fraud_probability": 0.732,
+      "predicted_severity_usd": 32219.34
+    },
+    {
+      "annual_premium": 853.74,
+      "customer_tenure_months": 88,
+      "fraud_probability": 0.6711,
+      "predicted_severity_usd": 2370.36
+    },
+    {
+      "annual_premium": 1067.53,
+      "customer_tenure_months": 20,
+      "fraud_probability": 0.9763,
+      "predicted_severity_usd": 30797.4
+    },
+    {
+      "annual_premium": 1028.45,
+      "customer_tenure_months": 68,
+      "fraud_probability": 0.0198,
+      "predicted_severity_usd": 22711.83
+    },
+    {
+      "annual_premium": 1761.28,
+      "customer_tenure_months": 60,
+      "fraud_probability": 0.0597,
+      "predicted_severity_usd": 34205.04
+    },
+    {
+      "annual_premium": 1243.96,
+      "customer_tenure_months": 118,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 6148.64
+    },
+    {
+      "annual_premium": 1282.08,
+      "customer_tenure_months": 23,
+      "fraud_probability": 0.692,
+      "predicted_severity_usd": 14279.32
+    },
+    {
+      "annual_premium": 1092.53,
+      "customer_tenure_months": 6,
+      "fraud_probability": 0.143,
+      "predicted_severity_usd": 3213.28
+    },
+    {
+      "annual_premium": 1070.94,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.707,
+      "predicted_severity_usd": 2286.02
+    },
+    {
+      "annual_premium": 1413.31,
+      "customer_tenure_months": 0,
+      "fraud_probability": 0.4337,
+      "predicted_severity_usd": 14159.32
+    },
+    {
+      "annual_premium": 1259.98,
+      "customer_tenure_months": 35,
+      "fraud_probability": 0.5011,
+      "predicted_severity_usd": 2122.03
+    },
+    {
+      "annual_premium": 1330.28,
+      "customer_tenure_months": 150,
+      "fraud_probability": 0.0433,
+      "predicted_severity_usd": 14894.05
+    },
+    {
+      "annual_premium": 1334.81,
+      "customer_tenure_months": 27,
+      "fraud_probability": 0.4302,
+      "predicted_severity_usd": 8158.59
+    },
+    {
+      "annual_premium": 1894.98,
+      "customer_tenure_months": 12,
+      "fraud_probability": 0.0083,
+      "predicted_severity_usd": 4461.13
+    },
+    {
+      "annual_premium": 1947.75,
+      "customer_tenure_months": 78,
+      "fraud_probability": 0.0242,
+      "predicted_severity_usd": 29044.8
+    },
+    {
+      "annual_premium": 1398.79,
+      "customer_tenure_months": 26,
+      "fraud_probability": 0.035,
+      "predicted_severity_usd": 30017.24
+    },
+    {
+      "annual_premium": 1754.96,
+      "customer_tenure_months": 48,
+      "fraud_probability": 0.0367,
+      "predicted_severity_usd": 25350.78
+    },
+    {
+      "annual_premium": 1598.16,
+      "customer_tenure_months": 144,
+      "fraud_probability": 0.0037,
+      "predicted_severity_usd": 21279.75
+    },
+    {
+      "annual_premium": 741.91,
+      "customer_tenure_months": 57,
+      "fraud_probability": 0.2059,
+      "predicted_severity_usd": 6692.79
+    },
+    {
+      "annual_premium": 899.5,
+      "customer_tenure_months": 99,
+      "fraud_probability": 0.3614,
+      "predicted_severity_usd": 13037.71
+    },
+    {
+      "annual_premium": 1117.88,
+      "customer_tenure_months": 86,
+      "fraud_probability": 0.754,
+      "predicted_severity_usd": 27984.24
+    },
+    {
+      "annual_premium": 1079.91,
+      "customer_tenure_months": 24,
+      "fraud_probability": 0.0037,
+      "predicted_severity_usd": 13141.7
+    },
+    {
+      "annual_premium": 974.02,
+      "customer_tenure_months": 43,
+      "fraud_probability": 0.0083,
+      "predicted_severity_usd": 10831.29
+    },
+    {
+      "annual_premium": 1350.46,
+      "customer_tenure_months": 143,
+      "fraud_probability": 0.0596,
+      "predicted_severity_usd": 3775.5
+    },
+    {
+      "annual_premium": 1036.85,
+      "customer_tenure_months": 98,
+      "fraud_probability": 0.013,
+      "predicted_severity_usd": 6085.95
+    },
+    {
+      "annual_premium": 1005.23,
+      "customer_tenure_months": 82,
+      "fraud_probability": 0.013,
+      "predicted_severity_usd": 15628.74
+    },
+    {
+      "annual_premium": 1907.67,
+      "customer_tenure_months": 50,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 18014.61
+    },
+    {
+      "annual_premium": 1116.4,
+      "customer_tenure_months": 33,
+      "fraud_probability": 0.2278,
+      "predicted_severity_usd": 338.46
+    },
+    {
+      "annual_premium": 1099.1,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.6906,
+      "predicted_severity_usd": 14315.54
+    },
+    {
+      "annual_premium": 1420.11,
+      "customer_tenure_months": 125,
+      "fraud_probability": 0.6876,
+      "predicted_severity_usd": 7774.28
+    },
+    {
+      "annual_premium": 829.94,
+      "customer_tenure_months": 55,
+      "fraud_probability": 0.0232,
+      "predicted_severity_usd": 11811.62
+    },
+    {
+      "annual_premium": 1012.26,
+      "customer_tenure_months": 7,
+      "fraud_probability": 0.5842,
+      "predicted_severity_usd": 25265.94
+    },
+    {
+      "annual_premium": 1566.96,
+      "customer_tenure_months": 93,
+      "fraud_probability": 0.5323,
+      "predicted_severity_usd": 778.68
+    },
+    {
+      "annual_premium": 1189.59,
+      "customer_tenure_months": 72,
+      "fraud_probability": 0.2763,
+      "predicted_severity_usd": 13837.53
+    },
+    {
+      "annual_premium": 816.64,
+      "customer_tenure_months": 32,
+      "fraud_probability": 0.8336,
+      "predicted_severity_usd": 284.23
+    },
+    {
+      "annual_premium": 1805.7,
+      "customer_tenure_months": 33,
+      "fraud_probability": 0.7824,
+      "predicted_severity_usd": 23837.93
+    },
+    {
+      "annual_premium": 1683.85,
+      "customer_tenure_months": 43,
+      "fraud_probability": 0.0431,
+      "predicted_severity_usd": 26586.6
+    },
+    {
+      "annual_premium": 697.53,
+      "customer_tenure_months": 47,
+      "fraud_probability": 0.0439,
+      "predicted_severity_usd": 2145.15
+    },
+    {
+      "annual_premium": 1229.95,
+      "customer_tenure_months": 32,
+      "fraud_probability": 0.0517,
+      "predicted_severity_usd": 6569.65
+    },
+    {
+      "annual_premium": 856.16,
+      "customer_tenure_months": 1,
+      "fraud_probability": 0.8983,
+      "predicted_severity_usd": 16045.3
+    },
+    {
+      "annual_premium": 1042.66,
+      "customer_tenure_months": 63,
+      "fraud_probability": 0.964,
+      "predicted_severity_usd": 35663.29
+    },
+    {
+      "annual_premium": 1693.19,
+      "customer_tenure_months": 105,
+      "fraud_probability": 0.0179,
+      "predicted_severity_usd": 407.63
+    },
+    {
+      "annual_premium": 1248.6,
+      "customer_tenure_months": 138,
+      "fraud_probability": 0.0631,
+      "predicted_severity_usd": 2109.68
+    },
+    {
+      "annual_premium": 1494.47,
+      "customer_tenure_months": 51,
+      "fraud_probability": 0.0181,
+      "predicted_severity_usd": 7282.61
+    },
+    {
+      "annual_premium": 1427.18,
+      "customer_tenure_months": 21,
+      "fraud_probability": 0.0096,
+      "predicted_severity_usd": 11001.03
+    },
+    {
+      "annual_premium": 1004.2,
+      "customer_tenure_months": 48,
+      "fraud_probability": 0.0471,
+      "predicted_severity_usd": 2745.0
+    },
+    {
+      "annual_premium": 1291.87,
+      "customer_tenure_months": 27,
+      "fraud_probability": 0.9977,
+      "predicted_severity_usd": 43699.15
+    },
+    {
+      "annual_premium": 1599.22,
+      "customer_tenure_months": 131,
+      "fraud_probability": 0.0097,
+      "predicted_severity_usd": 2960.44
+    },
+    {
+      "annual_premium": 1403.72,
+      "customer_tenure_months": 24,
+      "fraud_probability": 0.0,
+      "predicted_severity_usd": 3867.64
+    },
+    {
+      "annual_premium": 1448.33,
+      "customer_tenure_months": 8,
+      "fraud_probability": 0.0571,
+      "predicted_severity_usd": 35010.62
+    },
+    {
+      "annual_premium": 1329.15,
+      "customer_tenure_months": 26,
+      "fraud_probability": 0.4131,
+      "predicted_severity_usd": 12347.77
+    },
+    {
+      "annual_premium": 1128.77,
+      "customer_tenure_months": 1,
+      "fraud_probability": 0.9525,
+      "predicted_severity_usd": 4133.57
+    },
+    {
+      "annual_premium": 1224.9,
+      "customer_tenure_months": 1,
+      "fraud_probability": 0.2141,
+      "predicted_severity_usd": 10457.22
+    },
+    {
+      "annual_premium": 814.4,
+      "customer_tenure_months": 1,
+      "fraud_probability": 0.0394,
+      "predicted_severity_usd": 26419.37
+    },
+    {
+      "annual_premium": 1091.8,
+      "customer_tenure_months": 104,
+      "fraud_probability": 0.9951,
+      "predicted_severity_usd": 46105.12
+    },
+    {
+      "annual_premium": 1209.96,
+      "customer_tenure_months": 21,
+      "fraud_probability": 0.0417,
+      "predicted_severity_usd": 12053.54
+    },
+    {
+      "annual_premium": 1670.09,
+      "customer_tenure_months": 6,
+      "fraud_probability": 0.1338,
+      "predicted_severity_usd": 7426.71
+    },
+    {
+      "annual_premium": 1211.75,
+      "customer_tenure_months": 72,
+      "fraud_probability": 0.957,
+      "predicted_severity_usd": 35004.67
+    },
+    {
+      "annual_premium": 1170.49,
+      "customer_tenure_months": 134,
+      "fraud_probability": 0.008,
+      "predicted_severity_usd": 11343.58
+    },
+    {
+      "annual_premium": 1207.33,
+      "customer_tenure_months": 94,
+      "fraud_probability": 0.2218,
+      "predicted_severity_usd": 37169.97
+    },
+    {
+      "annual_premium": 804.52,
+      "customer_tenure_months": 34,
+      "fraud_probability": 0.9431,
+      "predicted_severity_usd": 30605.79
+    },
+    {
+      "annual_premium": 1229.52,
+      "customer_tenure_months": 2,
+      "fraud_probability": 0.1372,
+      "predicted_severity_usd": 22369.57
+    },
+    {
+      "annual_premium": 1209.96,
+      "customer_tenure_months": 53,
+      "fraud_probability": 0.5151,
+      "predicted_severity_usd": 67594.63
+    },
+    {
+      "annual_premium": 1522.89,
+      "customer_tenure_months": 32,
+      "fraud_probability": 0.0905,
+      "predicted_severity_usd": 785.95
+    },
+    {
+      "annual_premium": 1412.99,
+      "customer_tenure_months": 17,
+      "fraud_probability": 0.0466,
+      "predicted_severity_usd": 13425.07
+    },
+    {
+      "annual_premium": 1480.21,
+      "customer_tenure_months": 105,
+      "fraud_probability": 0.0047,
+      "predicted_severity_usd": 20211.91
+    },
+    {
+      "annual_premium": 1608.95,
+      "customer_tenure_months": 93,
+      "fraud_probability": 0.027,
+      "predicted_severity_usd": 6870.34
+    },
+    {
+      "annual_premium": 1594.9,
+      "customer_tenure_months": 6,
+      "fraud_probability": 0.01,
+      "predicted_severity_usd": 34123.22
+    },
+    {
+      "annual_premium": 830.91,
+      "customer_tenure_months": 31,
+      "fraud_probability": 0.7451,
+      "predicted_severity_usd": 18127.55
+    },
+    {
+      "annual_premium": 727.83,
+      "customer_tenure_months": 79,
+      "fraud_probability": 0.7281,
+      "predicted_severity_usd": 5171.58
+    },
+    {
+      "annual_premium": 1125.22,
+      "customer_tenure_months": 85,
+      "fraud_probability": 0.088,
+      "predicted_severity_usd": 14098.36
+    },
+    {
+      "annual_premium": 1141.36,
+      "customer_tenure_months": 26,
+      "fraud_probability": 0.0303,
+      "predicted_severity_usd": 18151.43
+    },
+    {
+      "annual_premium": 1209.25,
+      "customer_tenure_months": 168,
+      "fraud_probability": 0.0302,
+      "predicted_severity_usd": 5791.4
+    },
+    {
+      "annual_premium": 1063.7,
+      "customer_tenure_months": 132,
+      "fraud_probability": 0.008,
+      "predicted_severity_usd": 22283.19
+    },
+    {
+      "annual_premium": 1239.87,
+      "customer_tenure_months": 7,
+      "fraud_probability": 0.161,
+      "predicted_severity_usd": 7412.31
+    },
+    {
+      "annual_premium": 779.48,
+      "customer_tenure_months": 87,
+      "fraud_probability": 0.0803,
+      "predicted_severity_usd": 7909.87
+    },
+    {
+      "annual_premium": 1319.67,
+      "customer_tenure_months": 29,
+      "fraud_probability": 0.7076,
+      "predicted_severity_usd": 13244.88
+    },
+    {
+      "annual_premium": 607.64,
+      "customer_tenure_months": 2,
+      "fraud_probability": 0.9915,
+      "predicted_severity_usd": 21686.09
+    },
+    {
+      "annual_premium": 1147.36,
+      "customer_tenure_months": 47,
+      "fraud_probability": 0.4608,
+      "predicted_severity_usd": 10884.47
+    },
+    {
+      "annual_premium": 1710.44,
+      "customer_tenure_months": 12,
+      "fraud_probability": 0.008,
+      "predicted_severity_usd": 11690.63
+    },
+    {
+      "annual_premium": 1689.46,
+      "customer_tenure_months": 119,
+      "fraud_probability": 0.9834,
+      "predicted_severity_usd": 21872.42
+    },
+    {
+      "annual_premium": 1336.92,
+      "customer_tenure_months": 2,
+      "fraud_probability": 0.8453,
+      "predicted_severity_usd": 9820.14
+    },
+    {
+      "annual_premium": 1396.21,
+      "customer_tenure_months": 38,
+      "fraud_probability": 1.0,
+      "predicted_severity_usd": 53954.4
+    },
+    {
+      "annual_premium": 1070.26,
+      "customer_tenure_months": 78,
+      "fraud_probability": 0.1268,
+      "predicted_severity_usd": 15145.22
+    },
+    {
+      "annual_premium": 1424.73,
+      "customer_tenure_months": 162,
+      "fraud_probability": 0.4333,
+      "predicted_severity_usd": 38998.37
+    },
+    {
+      "annual_premium": 2282.88,
+      "customer_tenure_months": 20,
+      "fraud_probability": 0.3502,
+      "predicted_severity_usd": 31013.0
+    },
+    {
+      "annual_premium": 1295.12,
+      "customer_tenure_months": 24,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 13835.79
+    },
+    {
+      "annual_premium": 1596.23,
+      "customer_tenure_months": 59,
+      "fraud_probability": 0.0096,
+      "predicted_severity_usd": 30720.1
+    },
+    {
+      "annual_premium": 856.7,
+      "customer_tenure_months": 35,
+      "fraud_probability": 0.7473,
+      "predicted_severity_usd": 2298.89
+    },
+    {
+      "annual_premium": 1648.28,
+      "customer_tenure_months": 45,
+      "fraud_probability": 0.0889,
+      "predicted_severity_usd": 32092.99
+    },
+    {
+      "annual_premium": 1373.99,
+      "customer_tenure_months": 17,
+      "fraud_probability": 0.0037,
+      "predicted_severity_usd": 15869.04
+    },
+    {
+      "annual_premium": 1266.32,
+      "customer_tenure_months": 88,
+      "fraud_probability": 0.7281,
+      "predicted_severity_usd": 3045.3
+    },
+    {
+      "annual_premium": 1203.71,
+      "customer_tenure_months": 22,
+      "fraud_probability": 0.2079,
+      "predicted_severity_usd": 16630.09
+    },
+    {
+      "annual_premium": 1289.89,
+      "customer_tenure_months": 30,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 29398.48
+    },
+    {
+      "annual_premium": 1304.5,
+      "customer_tenure_months": 58,
+      "fraud_probability": 0.023,
+      "predicted_severity_usd": 11867.75
+    },
+    {
+      "annual_premium": 1311.06,
+      "customer_tenure_months": 18,
+      "fraud_probability": 0.6883,
+      "predicted_severity_usd": 312.15
+    },
+    {
+      "annual_premium": 1573.99,
+      "customer_tenure_months": 43,
+      "fraud_probability": 0.0127,
+      "predicted_severity_usd": 8089.63
+    },
+    {
+      "annual_premium": 2155.56,
+      "customer_tenure_months": 24,
+      "fraud_probability": 0.9489,
+      "predicted_severity_usd": 32644.94
+    },
+    {
+      "annual_premium": 966.33,
+      "customer_tenure_months": 37,
+      "fraud_probability": 0.0663,
+      "predicted_severity_usd": 12301.58
+    },
+    {
+      "annual_premium": 1203.75,
+      "customer_tenure_months": 55,
+      "fraud_probability": 0.5921,
+      "predicted_severity_usd": 27465.44
+    },
+    {
+      "annual_premium": 2298.16,
+      "customer_tenure_months": 67,
+      "fraud_probability": 0.0129,
+      "predicted_severity_usd": 24221.78
+    },
+    {
+      "annual_premium": 1090.16,
+      "customer_tenure_months": 48,
+      "fraud_probability": 0.4768,
+      "predicted_severity_usd": 3127.21
+    },
+    {
+      "annual_premium": 753.61,
+      "customer_tenure_months": 233,
+      "fraud_probability": 0.2137,
+      "predicted_severity_usd": 2190.16
+    },
+    {
+      "annual_premium": 1240.93,
+      "customer_tenure_months": 61,
+      "fraud_probability": 0.107,
+      "predicted_severity_usd": 7787.8
+    },
+    {
+      "annual_premium": 1121.35,
+      "customer_tenure_months": 24,
+      "fraud_probability": 0.0152,
+      "predicted_severity_usd": 13634.24
+    },
+    {
+      "annual_premium": 903.53,
+      "customer_tenure_months": 105,
+      "fraud_probability": 0.3696,
+      "predicted_severity_usd": 3438.81
+    },
+    {
+      "annual_premium": 1129.33,
+      "customer_tenure_months": 24,
+      "fraud_probability": 0.0445,
+      "predicted_severity_usd": 2855.66
+    },
+    {
+      "annual_premium": 1466.76,
+      "customer_tenure_months": 6,
+      "fraud_probability": 0.006,
+      "predicted_severity_usd": 12558.29
+    },
+    {
+      "annual_premium": 1700.26,
+      "customer_tenure_months": 91,
+      "fraud_probability": 0.0668,
+      "predicted_severity_usd": 29165.16
+    },
+    {
+      "annual_premium": 1451.31,
+      "customer_tenure_months": 113,
+      "fraud_probability": 0.0226,
+      "predicted_severity_usd": 15982.69
+    },
+    {
+      "annual_premium": 1410.02,
+      "customer_tenure_months": 10,
+      "fraud_probability": 0.2631,
+      "predicted_severity_usd": 56902.78
+    },
+    {
+      "annual_premium": 1390.64,
+      "customer_tenure_months": 54,
+      "fraud_probability": 0.0264,
+      "predicted_severity_usd": 50051.81
+    },
+    {
+      "annual_premium": 1482.89,
+      "customer_tenure_months": 41,
+      "fraud_probability": 0.0416,
+      "predicted_severity_usd": 31851.5
+    },
+    {
+      "annual_premium": 1260.52,
+      "customer_tenure_months": 1,
+      "fraud_probability": 0.8551,
+      "predicted_severity_usd": 7370.82
+    },
+    {
+      "annual_premium": 1119.41,
+      "customer_tenure_months": 127,
+      "fraud_probability": 0.0053,
+      "predicted_severity_usd": 7379.85
+    },
+    {
+      "annual_premium": 1275.78,
+      "customer_tenure_months": 92,
+      "fraud_probability": 0.0673,
+      "predicted_severity_usd": 23169.78
+    },
+    {
+      "annual_premium": 1244.5,
+      "customer_tenure_months": 47,
+      "fraud_probability": 0.0614,
+      "predicted_severity_usd": 10213.7
+    },
+    {
+      "annual_premium": 1795.69,
+      "customer_tenure_months": 31,
+      "fraud_probability": 0.1418,
+      "predicted_severity_usd": 16618.08
+    },
+    {
+      "annual_premium": 1071.51,
+      "customer_tenure_months": 154,
+      "fraud_probability": 0.1258,
+      "predicted_severity_usd": 1653.36
+    },
+    {
+      "annual_premium": 985.59,
+      "customer_tenure_months": 91,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 8719.99
+    },
+    {
+      "annual_premium": 1161.81,
+      "customer_tenure_months": 36,
+      "fraud_probability": 0.4275,
+      "predicted_severity_usd": 11949.51
+    },
+    {
+      "annual_premium": 1047.88,
+      "customer_tenure_months": 55,
+      "fraud_probability": 0.0226,
+      "predicted_severity_usd": 12217.97
+    },
+    {
+      "annual_premium": 791.18,
+      "customer_tenure_months": 2,
+      "fraud_probability": 0.8616,
+      "predicted_severity_usd": 6494.11
+    },
+    {
+      "annual_premium": 961.75,
+      "customer_tenure_months": 30,
+      "fraud_probability": 0.0,
+      "predicted_severity_usd": 19161.68
+    },
+    {
+      "annual_premium": 666.53,
+      "customer_tenure_months": 71,
+      "fraud_probability": 0.8453,
+      "predicted_severity_usd": 34784.93
+    },
+    {
+      "annual_premium": 1815.73,
+      "customer_tenure_months": 49,
+      "fraud_probability": 0.0113,
+      "predicted_severity_usd": 39516.93
+    },
+    {
+      "annual_premium": 1151.16,
+      "customer_tenure_months": 46,
+      "fraud_probability": 0.0146,
+      "predicted_severity_usd": 19731.49
+    },
+    {
+      "annual_premium": 1673.72,
+      "customer_tenure_months": 29,
+      "fraud_probability": 0.2516,
+      "predicted_severity_usd": 2488.89
+    },
+    {
+      "annual_premium": 837.59,
+      "customer_tenure_months": 14,
+      "fraud_probability": 0.3347,
+      "predicted_severity_usd": 24951.14
+    },
+    {
+      "annual_premium": 1047.01,
+      "customer_tenure_months": 58,
+      "fraud_probability": 0.3984,
+      "predicted_severity_usd": 3178.56
+    },
+    {
+      "annual_premium": 958.7,
+      "customer_tenure_months": 7,
+      "fraud_probability": 0.4744,
+      "predicted_severity_usd": 36330.04
+    },
+    {
+      "annual_premium": 1185.52,
+      "customer_tenure_months": 20,
+      "fraud_probability": 0.2761,
+      "predicted_severity_usd": 3101.99
+    },
+    {
+      "annual_premium": 797.6,
+      "customer_tenure_months": 10,
+      "fraud_probability": 0.1513,
+      "predicted_severity_usd": 12045.5
+    },
+    {
+      "annual_premium": 1111.38,
+      "customer_tenure_months": 76,
+      "fraud_probability": 0.1857,
+      "predicted_severity_usd": 2432.52
+    },
+    {
+      "annual_premium": 1616.46,
+      "customer_tenure_months": 81,
+      "fraud_probability": 0.0889,
+      "predicted_severity_usd": 3934.38
+    },
+    {
+      "annual_premium": 1555.98,
+      "customer_tenure_months": 269,
+      "fraud_probability": 0.0593,
+      "predicted_severity_usd": 967.18
+    },
+    {
+      "annual_premium": 1154.19,
+      "customer_tenure_months": 95,
+      "fraud_probability": 0.0559,
+      "predicted_severity_usd": 27126.74
+    },
+    {
+      "annual_premium": 1360.46,
+      "customer_tenure_months": 51,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 3740.18
+    },
+    {
+      "annual_premium": 1266.65,
+      "customer_tenure_months": 19,
+      "fraud_probability": 0.0,
+      "predicted_severity_usd": 13663.67
+    },
+    {
+      "annual_premium": 1267.97,
+      "customer_tenure_months": 13,
+      "fraud_probability": 0.1185,
+      "predicted_severity_usd": 19055.63
+    },
+    {
+      "annual_premium": 1679.67,
+      "customer_tenure_months": 125,
+      "fraud_probability": 0.0722,
+      "predicted_severity_usd": 42851.73
+    },
+    {
+      "annual_premium": 746.56,
+      "customer_tenure_months": 48,
+      "fraud_probability": 0.6866,
+      "predicted_severity_usd": 26105.57
+    },
+    {
+      "annual_premium": 1247.5,
+      "customer_tenure_months": 41,
+      "fraud_probability": 0.008,
+      "predicted_severity_usd": 31592.7
+    },
+    {
+      "annual_premium": 1621.81,
+      "customer_tenure_months": 92,
+      "fraud_probability": 0.4338,
+      "predicted_severity_usd": 7942.86
+    },
+    {
+      "annual_premium": 1448.13,
+      "customer_tenure_months": 14,
+      "fraud_probability": 0.0442,
+      "predicted_severity_usd": 36378.96
+    },
+    {
+      "annual_premium": 1985.34,
+      "customer_tenure_months": 25,
+      "fraud_probability": 0.2364,
+      "predicted_severity_usd": 11103.63
+    },
+    {
+      "annual_premium": 1055.79,
+      "customer_tenure_months": 40,
+      "fraud_probability": 0.1083,
+      "predicted_severity_usd": 15333.44
+    },
+    {
+      "annual_premium": 1481.34,
+      "customer_tenure_months": 28,
+      "fraud_probability": 0.9931,
+      "predicted_severity_usd": 48327.04
+    },
+    {
+      "annual_premium": 1323.45,
+      "customer_tenure_months": 59,
+      "fraud_probability": 0.9613,
+      "predicted_severity_usd": 26623.62
+    },
+    {
+      "annual_premium": 973.59,
+      "customer_tenure_months": 76,
+      "fraud_probability": 0.3913,
+      "predicted_severity_usd": 22788.8
+    },
+    {
+      "annual_premium": 965.11,
+      "customer_tenure_months": 79,
+      "fraud_probability": 0.986,
+      "predicted_severity_usd": 3908.55
+    },
+    {
+      "annual_premium": 1181.67,
+      "customer_tenure_months": 30,
+      "fraud_probability": 0.1374,
+      "predicted_severity_usd": 18294.16
+    },
+    {
+      "annual_premium": 974.87,
+      "customer_tenure_months": 142,
+      "fraud_probability": 0.2772,
+      "predicted_severity_usd": 44232.67
+    },
+    {
+      "annual_premium": 1369.71,
+      "customer_tenure_months": 47,
+      "fraud_probability": 0.0061,
+      "predicted_severity_usd": 3182.48
+    },
+    {
+      "annual_premium": 1713.8,
+      "customer_tenure_months": 149,
+      "fraud_probability": 0.0603,
+      "predicted_severity_usd": 797.09
+    },
+    {
+      "annual_premium": 1509.21,
+      "customer_tenure_months": 19,
+      "fraud_probability": 0.177,
+      "predicted_severity_usd": 39646.68
+    },
+    {
+      "annual_premium": 1364.28,
+      "customer_tenure_months": 16,
+      "fraud_probability": 0.9908,
+      "predicted_severity_usd": 32217.65
+    },
+    {
+      "annual_premium": 1238.66,
+      "customer_tenure_months": 56,
+      "fraud_probability": 0.0097,
+      "predicted_severity_usd": 8883.91
+    },
+    {
+      "annual_premium": 1293.8,
+      "customer_tenure_months": 84,
+      "fraud_probability": 0.0146,
+      "predicted_severity_usd": 23768.08
+    },
+    {
+      "annual_premium": 1052.68,
+      "customer_tenure_months": 12,
+      "fraud_probability": 0.0078,
+      "predicted_severity_usd": 6991.54
+    },
+    {
+      "annual_premium": 1179.02,
+      "customer_tenure_months": 50,
+      "fraud_probability": 0.9631,
+      "predicted_severity_usd": 26497.26
+    },
+    {
+      "annual_premium": 1090.92,
+      "customer_tenure_months": 53,
+      "fraud_probability": 0.0096,
+      "predicted_severity_usd": 10607.87
+    },
+    {
+      "annual_premium": 1022.73,
+      "customer_tenure_months": 77,
+      "fraud_probability": 0.031,
+      "predicted_severity_usd": 2549.86
+    },
+    {
+      "annual_premium": 1442.9,
+      "customer_tenure_months": 12,
+      "fraud_probability": 0.0097,
+      "predicted_severity_usd": 3029.98
+    },
+    {
+      "annual_premium": 1793.51,
+      "customer_tenure_months": 58,
+      "fraud_probability": 0.0242,
+      "predicted_severity_usd": 3309.89
+    },
+    {
+      "annual_premium": 850.6,
+      "customer_tenure_months": 48,
+      "fraud_probability": 0.1073,
+      "predicted_severity_usd": 8739.24
+    },
+    {
+      "annual_premium": 1342.01,
+      "customer_tenure_months": 37,
+      "fraud_probability": 0.0863,
+      "predicted_severity_usd": 3152.13
+    },
+    {
+      "annual_premium": 1603.26,
+      "customer_tenure_months": 99,
+      "fraud_probability": 0.0047,
+      "predicted_severity_usd": 4881.6
+    },
+    {
+      "annual_premium": 1787.5,
+      "customer_tenure_months": 40,
+      "fraud_probability": 0.0604,
+      "predicted_severity_usd": 11911.41
+    },
+    {
+      "annual_premium": 1662.08,
+      "customer_tenure_months": 51,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 21197.63
+    },
+    {
+      "annual_premium": 1358.08,
+      "customer_tenure_months": 17,
+      "fraud_probability": 0.0067,
+      "predicted_severity_usd": 8110.98
+    },
+    {
+      "annual_premium": 1462.73,
+      "customer_tenure_months": 80,
+      "fraud_probability": 0.0047,
+      "predicted_severity_usd": 10510.66
+    },
+    {
+      "annual_premium": 836.3,
+      "customer_tenure_months": 65,
+      "fraud_probability": 0.2594,
+      "predicted_severity_usd": 1025.91
+    },
+    {
+      "annual_premium": 799.97,
+      "customer_tenure_months": 22,
+      "fraud_probability": 0.1634,
+      "predicted_severity_usd": 20055.93
+    },
+    {
+      "annual_premium": 1799.62,
+      "customer_tenure_months": 140,
+      "fraud_probability": 0.0732,
+      "predicted_severity_usd": 23079.64
+    },
+    {
+      "annual_premium": 1070.5,
+      "customer_tenure_months": 97,
+      "fraud_probability": 0.0921,
+      "predicted_severity_usd": 20681.89
+    },
+    {
+      "annual_premium": 1442.63,
+      "customer_tenure_months": 62,
+      "fraud_probability": 0.9445,
+      "predicted_severity_usd": 39976.71
+    },
+    {
+      "annual_premium": 1440.21,
+      "customer_tenure_months": 2,
+      "fraud_probability": 0.4337,
+      "predicted_severity_usd": 10160.37
+    },
+    {
+      "annual_premium": 1470.32,
+      "customer_tenure_months": 90,
+      "fraud_probability": 0.0286,
+      "predicted_severity_usd": 3624.0
+    },
+    {
+      "annual_premium": 1775.19,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.9378,
+      "predicted_severity_usd": 19682.8
+    },
+    {
+      "annual_premium": 1315.01,
+      "customer_tenure_months": 40,
+      "fraud_probability": 0.1481,
+      "predicted_severity_usd": 29354.59
+    },
+    {
+      "annual_premium": 957.97,
+      "customer_tenure_months": 23,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 2145.67
+    },
+    {
+      "annual_premium": 1115.75,
+      "customer_tenure_months": 41,
+      "fraud_probability": 0.0064,
+      "predicted_severity_usd": 20285.68
+    },
+    {
+      "annual_premium": 1557.24,
+      "customer_tenure_months": 50,
+      "fraud_probability": 0.3643,
+      "predicted_severity_usd": 50141.11
+    },
+    {
+      "annual_premium": 1209.99,
+      "customer_tenure_months": 42,
+      "fraud_probability": 0.0037,
+      "predicted_severity_usd": 12314.69
+    },
+    {
+      "annual_premium": 1730.36,
+      "customer_tenure_months": 35,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 34961.37
+    },
+    {
+      "annual_premium": 1092.78,
+      "customer_tenure_months": 148,
+      "fraud_probability": 0.0258,
+      "predicted_severity_usd": 15769.56
+    },
+    {
+      "annual_premium": 1118.08,
+      "customer_tenure_months": 36,
+      "fraud_probability": 0.936,
+      "predicted_severity_usd": 29120.7
+    },
+    {
+      "annual_premium": 1280.48,
+      "customer_tenure_months": 177,
+      "fraud_probability": 0.0083,
+      "predicted_severity_usd": 19940.44
+    },
+    {
+      "annual_premium": 463.4,
+      "customer_tenure_months": 158,
+      "fraud_probability": 0.2594,
+      "predicted_severity_usd": 22302.2
+    },
+    {
+      "annual_premium": 801.01,
+      "customer_tenure_months": 105,
+      "fraud_probability": 0.069,
+      "predicted_severity_usd": 18316.27
+    },
+    {
+      "annual_premium": 983.85,
+      "customer_tenure_months": 123,
+      "fraud_probability": 0.4152,
+      "predicted_severity_usd": 15948.79
+    },
+    {
+      "annual_premium": 1523.09,
+      "customer_tenure_months": 120,
+      "fraud_probability": 0.0077,
+      "predicted_severity_usd": 53272.35
+    },
+    {
+      "annual_premium": 1131.02,
+      "customer_tenure_months": 46,
+      "fraud_probability": 0.0627,
+      "predicted_severity_usd": 344.15
+    },
+    {
+      "annual_premium": 1733.16,
+      "customer_tenure_months": 24,
+      "fraud_probability": 0.9977,
+      "predicted_severity_usd": 23180.0
+    },
+    {
+      "annual_premium": 1061.99,
+      "customer_tenure_months": 40,
+      "fraud_probability": 0.5921,
+      "predicted_severity_usd": 3038.62
+    },
+    {
+      "annual_premium": 1351.85,
+      "customer_tenure_months": 133,
+      "fraud_probability": 0.3583,
+      "predicted_severity_usd": 12881.78
+    },
+    {
+      "annual_premium": 1512.84,
+      "customer_tenure_months": 2,
+      "fraud_probability": 0.6725,
+      "predicted_severity_usd": 3463.97
+    },
+    {
+      "annual_premium": 1776.47,
+      "customer_tenure_months": 6,
+      "fraud_probability": 0.0343,
+      "predicted_severity_usd": 47632.87
+    },
+    {
+      "annual_premium": 1794.04,
+      "customer_tenure_months": 60,
+      "fraud_probability": 0.3248,
+      "predicted_severity_usd": 9467.84
+    },
+    {
+      "annual_premium": 1279.73,
+      "customer_tenure_months": 216,
+      "fraud_probability": 0.0083,
+      "predicted_severity_usd": 12500.57
+    },
+    {
+      "annual_premium": 1330.9,
+      "customer_tenure_months": 92,
+      "fraud_probability": 0.0179,
+      "predicted_severity_usd": 15757.75
+    },
+    {
+      "annual_premium": 1256.58,
+      "customer_tenure_months": 12,
+      "fraud_probability": 0.0293,
+      "predicted_severity_usd": 20474.75
+    },
+    {
+      "annual_premium": 1140.42,
+      "customer_tenure_months": 20,
+      "fraud_probability": 0.0449,
+      "predicted_severity_usd": 563.37
+    },
+    {
+      "annual_premium": 1162.46,
+      "customer_tenure_months": 59,
+      "fraud_probability": 0.2011,
+      "predicted_severity_usd": 1095.2
+    },
+    {
+      "annual_premium": 1383.92,
+      "customer_tenure_months": 44,
+      "fraud_probability": 0.4449,
+      "predicted_severity_usd": 4054.23
+    },
+    {
+      "annual_premium": 1506.39,
+      "customer_tenure_months": 23,
+      "fraud_probability": 0.0277,
+      "predicted_severity_usd": 28617.28
+    },
+    {
+      "annual_premium": 1626.96,
+      "customer_tenure_months": 55,
+      "fraud_probability": 0.0056,
+      "predicted_severity_usd": 10704.66
+    },
+    {
+      "annual_premium": 1689.51,
+      "customer_tenure_months": 26,
+      "fraud_probability": 0.5534,
+      "predicted_severity_usd": 20549.71
+    },
+    {
+      "annual_premium": 1370.73,
+      "customer_tenure_months": 51,
+      "fraud_probability": 0.0097,
+      "predicted_severity_usd": 2621.3
+    },
+    {
+      "annual_premium": 1829.75,
+      "customer_tenure_months": 52,
+      "fraud_probability": 0.0097,
+      "predicted_severity_usd": 29928.16
+    },
+    {
+      "annual_premium": 1158.08,
+      "customer_tenure_months": 110,
+      "fraud_probability": 0.0096,
+      "predicted_severity_usd": 5593.06
+    },
+    {
+      "annual_premium": 1074.55,
+      "customer_tenure_months": 40,
+      "fraud_probability": 0.0264,
+      "predicted_severity_usd": 18299.38
+    },
+    {
+      "annual_premium": 1299.21,
+      "customer_tenure_months": 14,
+      "fraud_probability": 0.0243,
+      "predicted_severity_usd": 2873.86
+    },
+    {
+      "annual_premium": 1173.42,
+      "customer_tenure_months": 68,
+      "fraud_probability": 1.0,
+      "predicted_severity_usd": 23200.38
+    },
+    {
+      "annual_premium": 947.11,
+      "customer_tenure_months": 63,
+      "fraud_probability": 0.249,
+      "predicted_severity_usd": 10794.59
+    },
+    {
+      "annual_premium": 870.0,
+      "customer_tenure_months": 145,
+      "fraud_probability": 0.986,
+      "predicted_severity_usd": 21661.64
+    },
+    {
+      "annual_premium": 1228.18,
+      "customer_tenure_months": 41,
+      "fraud_probability": 0.0522,
+      "predicted_severity_usd": 10336.21
+    },
+    {
+      "annual_premium": 1263.06,
+      "customer_tenure_months": 3,
+      "fraud_probability": 0.9898,
+      "predicted_severity_usd": 11843.66
+    },
+    {
+      "annual_premium": 935.43,
+      "customer_tenure_months": 54,
+      "fraud_probability": 0.3556,
+      "predicted_severity_usd": 2896.76
+    },
+    {
+      "annual_premium": 1510.08,
+      "customer_tenure_months": 36,
+      "fraud_probability": 0.0097,
+      "predicted_severity_usd": 23224.56
+    },
+    {
+      "annual_premium": 802.38,
+      "customer_tenure_months": 69,
+      "fraud_probability": 0.1325,
+      "predicted_severity_usd": 13371.33
+    },
+    {
+      "annual_premium": 985.68,
+      "customer_tenure_months": 13,
+      "fraud_probability": 0.2337,
+      "predicted_severity_usd": 6332.81
+    },
+    {
+      "annual_premium": 2434.93,
+      "customer_tenure_months": 2,
+      "fraud_probability": 0.537,
+      "predicted_severity_usd": 4846.1
+    },
+    {
+      "annual_premium": 848.93,
+      "customer_tenure_months": 69,
+      "fraud_probability": 0.316,
+      "predicted_severity_usd": 3954.53
+    },
+    {
+      "annual_premium": 1149.96,
+      "customer_tenure_months": 42,
+      "fraud_probability": 0.013,
+      "predicted_severity_usd": 8910.29
+    },
+    {
+      "annual_premium": 2224.5,
+      "customer_tenure_months": 36,
+      "fraud_probability": 0.0097,
+      "predicted_severity_usd": 35224.79
+    },
+    {
+      "annual_premium": 964.44,
+      "customer_tenure_months": 233,
+      "fraud_probability": 0.0214,
+      "predicted_severity_usd": 4135.6
+    },
+    {
+      "annual_premium": 1413.14,
+      "customer_tenure_months": 71,
+      "fraud_probability": 0.035,
+      "predicted_severity_usd": 24563.37
+    }
+  ],
+  "metadata": {
+    "train_records": 20000,
+    "test_records": 5000,
+    "train_fraud_rate": 0.2455,
+    "fraud_benchmarks": [
+      {
+        "model": "Logistic Regression (Baseline)",
+        "pr_auc": 0.7553,
+        "roc_auc": 0.8828,
+        "f1_score": 0.6804,
+        "recall_at_5pct_fpr": 0.5643
+      },
+      {
+        "model": "Random Forest (100 Trees)",
+        "pr_auc": 0.6919,
+        "roc_auc": 0.8511,
+        "f1_score": 0.6229,
+        "recall_at_5pct_fpr": 0.4593
+      },
+      {
+        "model": "LightGBM Classifier",
+        "pr_auc": 0.8988,
+        "roc_auc": 0.95,
+        "f1_score": 0.7934,
+        "recall_at_5pct_fpr": 0.7744
+      },
+      {
+        "model": "XGBoost Classifier (Tuned & Calibrated)",
+        "pr_auc": 0.8851,
+        "roc_auc": 0.9451,
+        "f1_score": 0.7837,
+        "recall_at_5pct_fpr": 0.7508
+      }
+    ],
+    "severity_benchmarks": [
+      {
+        "model": "Ridge Regression (Baseline)",
+        "rmse_usd": 11573.81,
+        "mae_usd": 6112.75,
+        "r2_score": 0.3587
+      },
+      {
+        "model": "Random Forest Regressor",
+        "rmse_usd": 3946.11,
+        "mae_usd": 2289.57,
+        "r2_score": 0.9255
+      },
+      {
+        "model": "XGBoost Regressor",
+        "rmse_usd": 3676.23,
+        "mae_usd": 2148.06,
+        "r2_score": 0.9353
+      },
+      {
+        "model": "LightGBM Regressor (Huber Loss)",
+        "rmse_usd": 3661.78,
+        "mae_usd": 2135.82,
+        "r2_score": 0.9358
+      }
+    ],
+    "fraud_cv_pr_auc_mean": 0.8544,
+    "fraud_cv_pr_auc_std": 0.0054,
+    "artifact_hashes": {
+      "preprocessor": "6c228c9008192397",
+      "fraud_model": "41d2ae1c13442ec2",
+      "severity_model": "1d0f1758b654831c"
+    }
+  }
+}
